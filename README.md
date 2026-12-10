@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js (App Router) + TypeScript, next-intl (`/en`, `/es`) y contenido MDX en `docs/content`.
 
-First, run the development server:
+## Desarrollo local
 
 ```bash
+npm ci
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Antes de subir cambios: `npm run lint` y `npm run build`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variables de entorno
 
-## Learn More
+Las variables `NEXT_PUBLIC_*` se incrustan en el bundle durante el build: van como **build args**. El resto son secretos o configuración de servidor y solo existen en **runtime**; nunca se pasan al build.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Momento | Obligatoria | Por defecto | Uso |
+| --- | --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | build | Sí | — | Origen público (sin `/` final) para `metadataBase`, sitemap, OG y JSON-LD. En producción debe ser `https://`. |
+| `RESEND_API_KEY` | runtime | Sí (contacto) | — | API key de Resend para el formulario de contacto. |
+| `CONTACT_FROM_EMAIL` | runtime | Sí (contacto) | — | Remitente verificado en Resend, p. ej. `Portfolio <onboarding@resend.dev>`. |
+| `CONTACT_TO_EMAIL` | runtime | Sí (contacto) | — | Destinatario de los mensajes de contacto. |
+| `OPENAI_API_KEY` | runtime | Sí (chat) | — | API key de OpenAI para el chat RAG. |
+| `OPENAI_CHAT_MODEL` | runtime | No | `gpt-4o-mini` | Modelo de chat. |
+| `OPENAI_EMBEDDING_MODEL` | runtime | No | `text-embedding-3-small` | Modelo de embeddings. |
+| `PINECONE_API_KEY` | runtime | Sí (chat) | — | API key de Pinecone. |
+| `PINECONE_INDEX` | runtime | Sí (chat) | — | Nombre del índice de Pinecone. |
+| `CHAT_MAX_INPUT_CHARS` | runtime | No | `500` | Longitud máxima del mensaje del chat. |
+| `CHAT_RATE_LIMIT_PER_HOUR` | runtime | No | `10` | Mensajes por hora e IP. |
+| `CHAT_DAILY_BUDGET_USD` | runtime | No | `1` | Gasto diario máximo del chat en USD. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los valores de ejemplo están en [`.env.example`](.env.example).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+La ingesta del corpus en Pinecone (`npm run ingest`) se ejecuta en local con `.env`; no forma parte de la imagen Docker.
 
-## Deploy on Vercel
+## Docker
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La app se construye con `output: "standalone"` y se sirve con `node server.js` como usuario no root en el puerto 3000.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://example.com -t portfolio .
+docker run -p 3000:3000 --env-file .env portfolio
+```
+
+Health check: `GET /api/health` responde `200` con `{"status":"ok"}`. La imagen incluye `wget` y define un `HEALTHCHECK`.
+
+## Despliegue en Coolify
+
+1. Crea un recurso desde el repositorio con build pack **Dockerfile**.
+2. Puerto expuesto: `3000`.
+3. Health check: ruta `/api/health`, puerto `3000`.
+4. Variables:
+   - `NEXT_PUBLIC_SITE_URL`: marca **Build Variable** y usa el dominio público `https://`.
+   - Secretos y configuración de servidor (`OPENAI_API_KEY`, `PINECONE_API_KEY`, `PINECONE_INDEX`, `RESEND_API_KEY`, `CONTACT_*`, `OPENAI_*_MODEL`, `CHAT_*`): solo runtime, **sin** marcar Build Variable.
+5. Cambiar cualquier `NEXT_PUBLIC_*` requiere un nuevo build; los secretos de runtime solo requieren reiniciar.
