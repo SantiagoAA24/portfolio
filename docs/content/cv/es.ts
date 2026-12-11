@@ -189,7 +189,7 @@ export const es = {
     },
     ai: {
       label: "IA",
-      items: ["API de OpenAI", "RAG", "Tool/function calling"],
+      items: ["OpenAI API", "RAG", "Tool/function calling"],
     },
     aiDev: {
       label: "Desarrollo asistido por IA",
@@ -210,6 +210,10 @@ export const es = {
         "CI/CD",
         "Git (GitHub, GitLab, Bitbucket)",
       ],
+    },
+    spoken: {
+      label: "Idiomas",
+      items: ["Español (nativo)", "Inglés (B2+, profesional)"],
     },
   },
   contact: {

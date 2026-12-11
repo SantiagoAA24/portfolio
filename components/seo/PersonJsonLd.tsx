@@ -20,7 +20,9 @@ export async function PersonJsonLd({ locale }: Props) {
     email: PERSON.email,
     jobTitle: cv.headline,
     description: cv.summary,
-    knowsAbout: SKILL_GROUP_IDS.flatMap((id) => cv.skills[id].items),
+    knowsAbout: SKILL_GROUP_IDS.filter((id) => id !== "spoken").flatMap(
+      (id) => cv.skills[id].items,
+    ),
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: cv.education.physics.institution,

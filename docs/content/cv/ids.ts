@@ -40,6 +40,7 @@ export const SKILL_GROUP_IDS = [
   "aiDev",
   "data",
   "cloud",
+  "spoken",
 ] as const;
 export type SkillGroupId = (typeof SKILL_GROUP_IDS)[number];
 

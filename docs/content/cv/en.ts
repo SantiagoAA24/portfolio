@@ -211,6 +211,10 @@ export const en = {
         "Git (GitHub, GitLab, Bitbucket)",
       ],
     },
+    spoken: {
+      label: "Spoken",
+      items: ["Spanish (native)", "English (B2+, professional)"],
+    },
   },
   contact: {
     role: "Fullstack & Product Engineer · React, TypeScript, FastAPI, LLMs & RAG",
