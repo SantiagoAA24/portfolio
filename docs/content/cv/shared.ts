@@ -1,6 +1,7 @@
 import type {
   EducationId,
   EmployerId,
+  ProjectId,
   RoleId,
   TalkId,
   WorkSlug,
@@ -24,6 +25,13 @@ export const periods: Record<
 export const talkDates: Record<TalkId, Period> = {
   ice9: { start: "2024-11" },
   qiskitFallFest: { start: "2026-11" },
+};
+
+/** Case study linked from a talk. */
+export const talkWork: Partial<
+  Record<TalkId, { slug: WorkSlug; project: ProjectId }>
+> = {
+  qiskitFallFest: { slug: "interactive-vqdds", project: "interactiveVqdds" },
 };
 
 export const roleEmployer: Record<RoleId, EmployerId> = {

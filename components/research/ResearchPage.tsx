@@ -7,6 +7,7 @@ import {
   RESEARCH_AREA_IDS,
   TALK_IDS,
   talkDates,
+  talkWork,
 } from "@/docs/content/cv";
 import { Link } from "@/i18n/navigation";
 import { formatYearMonth, formatYearRange, getCv } from "@/lib/site";
@@ -51,6 +52,7 @@ export async function ResearchPage() {
             <span className={styles.titleAccent}>{t("titleAccent")}</span>
           </h1>
           <p className={`lead ${styles.lead}`}>{research.lead}</p>
+          <p className={`body-lg ${styles.bridge}`}>{research.homeBody}</p>
         </div>
 
         <div className={styles.inner}>
@@ -112,13 +114,14 @@ export async function ResearchPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("publications.arxivPreprintCta")}
+                  {t("publications.arxivCta", { id: publication.arxiv.id })}
                   <span className="sr-only"> {tA11y("opensInNewTab")}</span>
                 </Button>
               </div>
             </Card>
             {TALK_IDS.map((id) => {
               const talk = research.talks[id];
+              const work = talkWork[id];
               return (
                 <div key={id} className={styles.posterCard}>
                   <p className={styles.posterLabel}>
@@ -128,6 +131,13 @@ export async function ResearchPage() {
                   <p className={styles.posterBody}>
                     {talk.detail} · {talk.place}
                   </p>
+                  {work && (
+                    <Link href={`/work/${work.slug}`} className={styles.talkLink}>
+                      {t("publications.talkWorkCta", {
+                        name: cv.projects[work.project].name,
+                      })}
+                    </Link>
+                  )}
                 </div>
               );
             })}

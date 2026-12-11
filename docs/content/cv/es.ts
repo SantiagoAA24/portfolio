@@ -96,8 +96,8 @@ export const es = {
       institution: "Universidad Nacional de Colombia",
     },
     homeBody:
-      "Estudié física en la Universidad Nacional de Colombia y pasé dos años en investigación de computación cuántica. Se nota en cómo trabajo: primeros principios, resultados medidos y explicaciones claras.",
-    lead: "Antes de construir productos, pasé dos años investigando machine learning cuántico en la Universidad Nacional de Colombia. Aquí está lo que publiqué, y cómo esa forma de pensar marca mi ingeniería.",
+      "Dos años de investigación en computación cuántica me enseñaron a razonar desde primeros principios y verificar antes de afirmar; aplico ese mismo rigor al software que construyo.",
+    lead: "Antes de construir productos, investigué machine learning cuántico en la Universidad Nacional de Colombia.",
     highlights: [
       "Codesarrollé los Variational Decision Diagrams (VDDs), entrenados con diferenciación automática en Python/JAX y evaluados en problemas de estado fundamental de los modelos de Ising con campo transverso y de Heisenberg.",
       "Evalué diagramas de decisión para simular QAOA y VQE; estudié estados de campo cuántico con redes neuronales para modelos bosónicos.",

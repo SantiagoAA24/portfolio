@@ -1,16 +1,16 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card, Label } from "@/components";
-import { publication, talkDates } from "@/docs/content/cv";
+import { publication, TALK_IDS, talkDates, talkWork } from "@/docs/content/cv";
 import { Link } from "@/i18n/navigation";
 import { formatYearMonth, getCv } from "@/lib/site";
 import styles from "./home.module.css";
 
 export async function Research() {
   const t = await getTranslations("Home.research");
+  const tResearch = await getTranslations("Research.publications");
   const tA11y = await getTranslations("A11y");
   const locale = await getLocale();
-  const { research } = getCv(locale);
-  const poster = research.talks.ice9;
+  const { research, projects } = getCv(locale);
 
   return (
     <section id="research" aria-labelledby="research-heading">
@@ -28,12 +28,12 @@ export async function Research() {
         </div>
 
         <div className={styles.researchCards}>
-          <Card className={styles.preprintCard}>
+          <Card className={styles.paperCard}>
             <Label accent>{research.publicationLabel}</Label>
-            <h3 className={`h4 ${styles.preprintTitle}`}>{publication.title}</h3>
-            <p className={styles.preprintAuthors}>{publication.authors}</p>
+            <h3 className={`h4 ${styles.paperTitle}`}>{publication.title}</h3>
+            <p className={styles.paperAuthors}>{publication.authors}</p>
             <a
-              className={styles.preprintLink}
+              className={styles.paperLink}
               href={publication.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -44,13 +44,26 @@ export async function Research() {
               <span className="sr-only"> {tA11y("opensInNewTab")}</span>
             </a>
           </Card>
-          <div className={styles.posterCard}>
-            <p className={`label ${styles.muted}`}>
-              {poster.kind} · {poster.place} ·{" "}
-              {formatYearMonth(talkDates.ice9.start, locale)}
-            </p>
-            <h3 className={styles.posterTitle}>{poster.detail}</h3>
-          </div>
+          {TALK_IDS.map((id) => {
+            const talk = research.talks[id];
+            const work = talkWork[id];
+            return (
+              <div key={id} className={styles.posterCard}>
+                <p className={`label ${styles.muted}`}>
+                  {talk.kind} · {talk.place} ·{" "}
+                  {formatYearMonth(talkDates[id].start, locale)}
+                </p>
+                <h3 className={styles.posterTitle}>{talk.event}</h3>
+                {work && (
+                  <Link href={`/work/${work.slug}`} className={styles.paperLink}>
+                    {tResearch("talkWorkCta", {
+                      name: projects[work.project].name,
+                    })}
+                  </Link>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

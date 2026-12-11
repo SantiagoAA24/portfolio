@@ -168,7 +168,8 @@
       "title": "Paper y charlas.",
       "paperSummary": "[Un resumen en lenguaje claro, en dos o tres oraciones, para alguien que no es físico: qué problema aborda el paper y qué encontraste.]",
       "doiCta": "Leer en Physical Review A →",
-      "arxivPreprintCta": "Preprint en arXiv →"
+      "arxivCta": "Versión en arXiv ({id}) →",
+      "talkWorkCta": "Ver {name} →"
     },
     "areas": {
       "label": "02 — Áreas de investigación",

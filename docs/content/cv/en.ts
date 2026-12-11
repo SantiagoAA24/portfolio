@@ -96,8 +96,8 @@ export const en = {
       institution: "Universidad Nacional de Colombia",
     },
     homeBody:
-      "I studied physics at Universidad Nacional de Colombia and spent two years in quantum computing research. It shows in how I work: first principles, measured results, and clear explanations.",
-    lead: "Before building products, I spent two years researching quantum machine learning at Universidad Nacional de Colombia. Here is what I published, and how that way of thinking shapes my engineering.",
+      "Two years of quantum computing research taught me to reason from first principles and verify before claiming; I bring that same rigor to the software I ship.",
+    lead: "Before building products, I researched quantum machine learning at Universidad Nacional de Colombia.",
     highlights: [
       "Co-developed Variational Decision Diagrams (VDDs), trained with automatic differentiation in Python/JAX, benchmarked on transverse-field Ising and Heisenberg ground-state problems.",
       "Benchmarked decision diagrams for simulating QAOA and VQE; studied neural-network quantum field states for bosonic models.",

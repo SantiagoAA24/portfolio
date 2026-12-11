@@ -168,7 +168,8 @@
       "title": "Paper and talks.",
       "paperSummary": "[A plain-language summary in two or three sentences, written for someone who is not a physicist: what problem the paper tackles and what you found.]",
       "doiCta": "Read in Physical Review A →",
-      "arxivPreprintCta": "Preprint on arXiv →"
+      "arxivCta": "arXiv version ({id}) →",
+      "talkWorkCta": "See {name} →"
     },
     "areas": {
       "label": "02 — Research areas",
