@@ -1,5 +1,6 @@
 import { Button, Label } from "@/components";
 import { Link } from "@/i18n/navigation";
+import { PERSON } from "@/lib/site";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ContactForm } from "./ContactForm";
@@ -94,7 +95,15 @@ export async function ContactPage() {
             <div className={styles.row}>
               <dt className={styles.rowLabel}>{t("rows.github")}</dt>
               <dd>
-                <span className={styles.rowValue}>{t("github")}</span>
+                <a
+                  className={styles.rowValue}
+                  href={PERSON.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("github")}
+                  <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+                </a>
               </dd>
             </div>
             <div className={styles.row}>

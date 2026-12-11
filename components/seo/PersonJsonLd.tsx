@@ -19,7 +19,7 @@ export async function PersonJsonLd({ locale }: Props) {
     image: personImageUrl(),
     email: PERSON.email,
     jobTitle: t("role"),
-    sameAs: [PERSON.linkedInUrl],
+    sameAs: [PERSON.linkedInUrl, PERSON.githubUrl],
     address: {
       "@type": "PostalAddress",
       addressLocality: PERSON.locality,

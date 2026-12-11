@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components";
+import { PERSON } from "@/lib/site";
 import styles from "./home.module.css";
 
 const LINKEDIN_URL =
@@ -34,9 +35,15 @@ export async function Contact() {
             {t("linkedin")}
             <span className="sr-only"> {tA11y("opensInNewTab")}</span>
           </Button>
-          <span className="btn btn-outline" aria-disabled="true">
+          <Button
+            variant="outline"
+            href={PERSON.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {t("github")}
-          </span>
+            <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+          </Button>
           <Button variant="primary" href="/cv/en.pdf">
             {t("cvEn")}
           </Button>

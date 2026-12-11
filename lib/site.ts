@@ -14,6 +14,7 @@ export const PERSON = {
   brand: "santiago.acevedo",
   linkedInUrl:
     "https://www.linkedin.com/in/andres-santiago-acevedo-mancera",
+  githubUrl: "https://github.com/SantiagoAA24",
   portraitPath: "/portrait.png",
   locality: "Bogotá",
   country: "CO",
