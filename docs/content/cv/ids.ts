@@ -34,5 +34,12 @@ export const SKILL_GROUP_IDS = [
 ] as const;
 export type SkillGroupId = (typeof SKILL_GROUP_IDS)[number];
 
-export const HERO_STAT_IDS = ["since", "countries", "paper"] as const;
-export type HeroStatId = (typeof HERO_STAT_IDS)[number];
+export const HERO_FACT_IDS = [
+  "location",
+  "remote",
+  "since",
+  "clients",
+  "paper",
+  "ai",
+] as const;
+export type HeroFactId = (typeof HERO_FACT_IDS)[number];

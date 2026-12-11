@@ -32,16 +32,18 @@
   },
   "Home": {
     "hero": {
-      "ctaCv": "Descargar CV (ES) ↓",
-      "ctaContact": "Contáctame →",
+      "ctaCv": "Descargar CV",
+      "ctaCvAria": "Descargar CV (PDF, español)",
+      "ctaContact": "Contacto",
       "portraitAlt": "Retrato de {name}",
-      "whoami": {
+      "facts": {
         "prompt": "$ whoami",
         "locationKey": "ubicación",
-        "stackKey": "stack",
-        "aiKey": "ia",
-        "researchKey": "research",
-        "statusKey": "status"
+        "remoteKey": "remoto",
+        "sinceKey": "desde",
+        "clientsKey": "clientes",
+        "paperKey": "research",
+        "aiKey": "ia"
       }
     },
     "work": {

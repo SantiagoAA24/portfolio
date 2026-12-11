@@ -60,6 +60,10 @@
   padding-bottom: var(--space-18);
 }
 
+.heroSection {
+  border-bottom: 1px solid var(--line);
+}
+
 .heroCopy {
   min-width: 0;
 }
@@ -91,7 +95,10 @@
 
 .heroTitle {
   margin-top: var(--space-6);
-  line-height: 1.03;
+  font-size: var(--h1-fluid);
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .heroLead {
@@ -102,6 +109,19 @@
   line-height: 1.55;
   font-weight: 400;
   color: var(--text-muted);
+}
+
+.heroStack {
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+}
+
+.heroStackItem {
+  white-space: nowrap;
+}
+
+.heroStackSep {
+  color: var(--accent);
 }
 
 .heroCtas {
@@ -140,34 +160,38 @@
   color: var(--text-muted);
 }
 
+.whoamiList {
+  margin: 0;
+}
+
 .whoamiRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .whoamiKey {
-  width: 84px;
-  flex-shrink: 0;
   color: var(--text-muted);
 }
 
-.statsBand {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.whoamiValue {
+  margin: 0;
+  min-width: 0;
 }
 
-.statsInner {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.factLink {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.statCell {
-  padding-block: 28px;
+.factLink:hover {
+  opacity: 0.85;
 }
 
-.statCellDivider {
-  padding-left: var(--space-8);
-  border-left: 1px solid var(--line);
+.factLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* —— Work —— */
@@ -701,16 +725,6 @@
     grid-template-columns: 1fr;
   }
 
-  .statsInner {
-    grid-template-columns: 1fr;
-  }
-
-  .statCellDivider {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
   .workItem {
     grid-template-columns: 1fr;
   }
@@ -736,10 +750,5 @@
 @media (max-width: 560px) {
   .stackGrid {
     grid-template-columns: 1fr;
-  }
-
-  .heroTitle {
-    font-size: 40px;
-    line-height: 1.08;
   }
 }

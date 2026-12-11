@@ -8,27 +8,21 @@ export const es = {
   summary:
     "Ingeniero fullstack con más de 4 años construyendo productos web y de IA de punta a punta, desde el modelo de datos y las APIs hasta la interfaz con la que trabajan los usuarios. Diseñé y entregué un asistente LLM con tool-calling (llamadas a herramientas) y RAG que está en producción para una plataforma del Grupo Ecopetrol, y he entregado software para clientes en Colombia, Estados Unidos y México. Físico de la Universidad Nacional de Colombia, coautor de un artículo de machine learning cuántico en Physical Review A. Busco roles remotos de ingeniería fullstack o de producto donde la IA sea central en el producto.",
   hero: {
-    status: "Abierto a remoto · Ingeniero Fullstack y de Producto",
-    titleBefore: "Ingeniero fullstack construyendo ",
-    titleAccent: "productos de IA",
-    titleAfter: ", del modelo de datos a la interfaz.",
-    lead: "Diseñé y entregué un asistente LLM con tool-calling y RAG, en producción para una plataforma del Grupo Ecopetrol. Físico de la Universidad Nacional de Colombia, coautor de un artículo de machine learning cuántico en Physical Review A.",
-    whoami: {
-      stack: "React · TypeScript · FastAPI",
-      ai: "LLMs · RAG · tool calling",
-      research: "Phys. Rev. A 113, 052431",
-      status: "abierto a remoto",
-    },
-    stats: {
-      since: { value: "2022", caption: "Entregando productos desde" },
-      countries: {
-        value: "3",
-        caption: "Países con clientes · CO · US · MX",
-      },
-      paper: {
-        value: "1",
-        caption: "Artículo de ML cuántico en Physical Review A",
-      },
+    title: "Ingeniero Fullstack y de Producto",
+    subtitle:
+      "Construyo productos con IA de punta a punta, desde el modelo de datos y las APIs hasta la interfaz que la gente realmente usa.",
+    stack: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "LLMs y RAG en producción",
+      "Físico",
+    ],
+    facts: {
+      sincePrefix: "Entregando desde",
+      clients: "Clientes en 3 países (CO, US, MX)",
+      paper: "Publicado en Physical Review A",
+      ai: "IA en producción (plataforma del Grupo Ecopetrol)",
     },
   },
   employers: {
@@ -110,6 +104,7 @@ export const es = {
     ],
     publicationLabel: "Artículo · Physical Review A · 2026",
     stats: {
+      publicationValue: "1",
       publicationCaption: "Artículo en Physical Review A",
       talksCaption: "Charlas · Póster en Tenerife · Qiskit Fall Fest",
       yearsCaption: "Investigación en computación cuántica",

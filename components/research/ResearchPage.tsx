@@ -57,7 +57,7 @@ export async function ResearchPage() {
           <div className={styles.stats}>
             <Stat
               className={styles.statCell}
-              value={cv.hero.stats.paper.value}
+              value={research.stats.publicationValue}
               caption={research.stats.publicationCaption}
             />
             <Stat

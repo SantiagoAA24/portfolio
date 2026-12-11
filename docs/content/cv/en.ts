@@ -8,27 +8,21 @@ export const en = {
   summary:
     "Fullstack engineer with 4+ years building web and AI products end to end, from data model and APIs to the interface users work in. Designed and shipped an LLM assistant with tool-calling and RAG that is in production for an Ecopetrol Group platform, and delivered software for clients in Colombia, the U.S., and Mexico. Physicist from Universidad Nacional de Colombia, co-author of a quantum machine learning paper in Physical Review A. Looking for remote fullstack or product engineering roles where AI is core to the product.",
   hero: {
-    status: "Open to remote · Fullstack & Product Engineer",
-    titleBefore: "Fullstack engineer building ",
-    titleAccent: "AI products",
-    titleAfter: ", from data model to interface.",
-    lead: "Designed and shipped an LLM assistant with tool-calling and RAG, in production for an Ecopetrol Group platform. Physicist from Universidad Nacional de Colombia, co-author of a quantum machine learning paper in Physical Review A.",
-    whoami: {
-      stack: "React · TypeScript · FastAPI",
-      ai: "LLMs · RAG · tool calling",
-      research: "Phys. Rev. A 113, 052431",
-      status: "open to remote",
-    },
-    stats: {
-      since: { value: "2022", caption: "Shipping products since" },
-      countries: {
-        value: "3",
-        caption: "Countries with clients · CO · US · MX",
-      },
-      paper: {
-        value: "1",
-        caption: "Quantum ML paper in Physical Review A",
-      },
+    title: "Fullstack & Product Engineer",
+    subtitle:
+      "I build AI-powered products end to end, from the data model and APIs to the interface people actually use.",
+    stack: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "LLMs & RAG in production",
+      "Physicist",
+    ],
+    facts: {
+      sincePrefix: "Shipping since",
+      clients: "Clients in 3 countries (CO, US, MX)",
+      paper: "Published in Physical Review A",
+      ai: "AI in production (Ecopetrol Group platform)",
     },
   },
   employers: {
@@ -110,6 +104,7 @@ export const en = {
     ],
     publicationLabel: "Journal article · Physical Review A · 2026",
     stats: {
+      publicationValue: "1",
       publicationCaption: "Paper in Physical Review A",
       talksCaption: "Talks · Tenerife poster · Qiskit Fall Fest",
       yearsCaption: "Quantum computing research",

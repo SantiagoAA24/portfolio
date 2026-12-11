@@ -1,7 +1,6 @@
 import type {
   EducationId,
   EmployerId,
-  HeroStatId,
   ProjectId,
   ResearchAreaId,
   RoleId,
@@ -23,13 +22,11 @@ export interface CvContent {
   remote: string;
   summary: string;
   hero: {
-    status: string;
-    titleBefore: string;
-    titleAccent: string;
-    titleAfter: string;
-    lead: string;
-    whoami: { stack: string; ai: string; research: string; status: string };
-    stats: Record<HeroStatId, { value: string; caption: string }>;
+    title: string;
+    subtitle: string;
+    stack: readonly string[];
+    /** `location` and `remote` reuse the top-level fields; `since` is completed with the start year from shared.ts. */
+    facts: { sincePrefix: string; clients: string; paper: string; ai: string };
   };
   employers: Record<
     EmployerId,
@@ -47,6 +44,7 @@ export interface CvContent {
     highlights: readonly string[];
     publicationLabel: string;
     stats: {
+      publicationValue: string;
       publicationCaption: string;
       talksCaption: string;
       yearsCaption: string;

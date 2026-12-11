@@ -41,11 +41,20 @@
   --measure-note: 800px;
   --header-height: 76px;
 
+  /* Fluid h1: reaches the full size at ~710px viewport. */
+  --h1-size: 68px;
+  --h1-size-min: 36px;
+  --h1-fluid: clamp(var(--h1-size-min), 8.5vw + 8px, var(--h1-size));
+
   /* Font families. next/font sets --font-space-grotesk, --font-inter and
      --font-jetbrains-mono on <html>; the fallbacks keep these working without it. */
   --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (max-width: 560px) {
+  :root { --container-gutter: var(--space-5); }
 }
 
 /* Alternate accents: <html data-accent="cyan"> or "lavender". */
@@ -54,7 +63,7 @@
 
 /* Type styles */
 .display-xl { font-family: var(--font-display); font-size: 96px; line-height: 96px; font-weight: 700; letter-spacing: -0.035em; }
-.h1 { font-family: var(--font-display); font-size: 68px; line-height: 70px; font-weight: 700; letter-spacing: -0.025em; }
+.h1 { font-family: var(--font-display); font-size: var(--h1-size); line-height: 70px; font-weight: 700; letter-spacing: -0.025em; }
 .h2 { font-family: var(--font-display); font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; }
 .h2-article { font-family: var(--font-display); font-size: 32px; line-height: 37px; font-weight: 700; letter-spacing: -0.02em; }
 .h3 { font-family: var(--font-display); font-size: 30px; line-height: 35px; font-weight: 700; letter-spacing: -0.01em; }

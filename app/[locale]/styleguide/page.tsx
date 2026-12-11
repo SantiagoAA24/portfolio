@@ -240,7 +240,7 @@ export default function StyleguidePage() {
             value="3"
             caption="Countries with clients"
           />
-          <Stat className={styles.statCell} value="1" caption="arXiv preprint" />
+          <Stat className={styles.statCell} value="1" caption="Paper in Physical Review A" />
         </div>
       </section>
     </main>
