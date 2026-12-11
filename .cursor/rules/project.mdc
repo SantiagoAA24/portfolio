@@ -7,7 +7,8 @@ alwaysApply: true
 - Estilos de componentes en styles/components.css o CSS Modules que usen solo variables.
 - Estética: fondo oscuro, esquinas cuadradas (radius 0), bordes de 1px, acento pastel azul (--accent). Tipografías con next/font: Space Grotesk, Inter, JetBrains Mono.
 - Accesibilidad: HTML semántico, un h1 por página, foco visible (outline 2px var(--accent), offset 3px), contraste AA, alt en imágenes.
-- Todo texto visible va en los archivos de mensajes de next-intl, nunca fijo en componentes.
-- El contenido sale de docs/content. Si falta un dato, deja un marcador [así] visible; nunca inventes cifras, clientes ni logros.
+- Ningún texto visible va fijo en componentes. Texto de interfaz (etiquetas y títulos de sección, CTAs, aria, breadcrumbs, formularios, SEO) en los mensajes de next-intl (messages/*.json).
+- El contenido profesional (titular, resumen, experiencia, proyectos, research, charlas, educación, skills, contacto) sale de docs/content/cv/{en,es}.ts, ambos con `satisfies CvContent` (docs/content/cv/types.ts). Fechas, URLs, DOI y autores van una sola vez en docs/content/cv/shared.ts. El CV es la fuente de verdad; es.ts es traducción fiel de en.ts. No se menciona Azure.
+- Casos de estudio y notas en MDX bajo docs/content/{work,notes}/{en,es}. Si falta un dato, deja un marcador [así] visible; nunca inventes cifras, clientes ni logros.
 - Diseño de referencia en docs/design/<pantalla>/ (archivo .dc.html + README.md) y docs/design/system/ (README.md de marca, tokens.json, y components/<Nombre>/ con su README.md y preview.html; Cover no se implementa). Antes de construir una pantalla, léelos. Son referencia, no código para copiar: reescribe la pantalla como componentes de Next.js, cambia {{accent}} y los colores hex por variables de tokens.css, y ignora support.js y vendor/.
-- Antes de terminar una tarea: npm run lint y npm run build sin errores.
+- Antes de terminar una tarea: npm run lint y npm run build sin errores (build ejecuta antes npm run check:content, que exige paridad en/es y bloquea términos prohibidos).

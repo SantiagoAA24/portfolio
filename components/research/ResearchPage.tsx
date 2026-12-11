@@ -1,16 +1,39 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button, Card, Label, Stat } from "@/components";
+import {
+  EDUCATION_IDS,
+  periods,
+  publication,
+  RESEARCH_AREA_IDS,
+  TALK_IDS,
+  talkDates,
+} from "@/docs/content/cv";
 import { Link } from "@/i18n/navigation";
-import { profile } from "@/lib/site";
+import { formatYearMonth, formatYearRange, getCv } from "@/lib/site";
 import styles from "./research.module.css";
 
-const AREA_KEYS = ["qaoa", "nqfs", "vqdd"] as const;
 const PRINCIPLE_KEYS = ["first", "measure", "explain"] as const;
 
 export async function ResearchPage() {
   const t = await getTranslations("Research");
   const tA11y = await getTranslations("A11y");
-  const { arxiv, paper, poster, university } = profile.research;
+  const locale = await getLocale();
+  const cv = getCv(locale);
+  const { research, education } = cv;
+  const timeline = [
+    {
+      id: "research",
+      dates: formatYearRange(periods.research, locale),
+      title: research.position.title,
+      place: `${research.position.group}, ${research.position.institution}`,
+    },
+    ...EDUCATION_IDS.map((id) => ({
+      id,
+      dates: formatYearRange(periods[id], locale),
+      title: education[id].title,
+      place: education[id].institution,
+    })),
+  ];
 
   return (
     <main id="main-content" className={styles.page}>
@@ -27,30 +50,30 @@ export async function ResearchPage() {
             {t("titleBefore")}
             <span className={styles.titleAccent}>{t("titleAccent")}</span>
           </h1>
-          <p className={`lead ${styles.lead}`}>{t("lead")}</p>
+          <p className={`lead ${styles.lead}`}>{research.lead}</p>
         </div>
 
         <div className={styles.inner}>
           <div className={styles.stats}>
             <Stat
               className={styles.statCell}
-              value={profile.stats.preprints}
-              caption={t("stats.preprintsCaption")}
+              value={cv.hero.stats.paper.value}
+              caption={research.stats.publicationCaption}
             />
             <Stat
               className={styles.statCell}
-              value={profile.stats.posters}
-              caption={t("stats.posterCaption")}
+              value={String(TALK_IDS.length)}
+              caption={research.stats.talksCaption}
             />
             <Stat
               className={styles.statCell}
-              value={profile.stats.researchYears}
-              caption={t("stats.yearsCaption")}
+              value={formatYearRange(periods.research, locale)}
+              caption={research.stats.yearsCaption}
             />
             <Stat
               className={styles.statCell}
-              value={t("stats.degreeValue")}
-              caption={university}
+              value={research.stats.degreeValue}
+              caption={education.physics.institution}
             />
           </div>
         </div>
@@ -64,10 +87,11 @@ export async function ResearchPage() {
           </h2>
           <div className={styles.pubGrid}>
             <Card className={styles.paperCard}>
-              <Label accent>{t("publications.paperLabel")}</Label>
-              <h3 className={styles.paperTitle}>{paper.title}</h3>
+              <Label accent>{research.publicationLabel}</Label>
+              <h3 className={styles.paperTitle}>{publication.title}</h3>
               <p className={styles.paperAuthors}>
-                {paper.authors}
+                {publication.authors} · {publication.journal}{" "}
+                {publication.volume}, {publication.article} ({publication.year})
               </p>
               <p className={styles.paperSummary}>
                 {t("publications.paperSummary")}
@@ -75,31 +99,38 @@ export async function ResearchPage() {
               <div className={styles.paperActions}>
                 <Button
                   variant="primary"
-                  href={arxiv.absUrl}
+                  href={publication.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("publications.arxivCta")}
+                  {t("publications.doiCta")}
                   <span className="sr-only"> {tA11y("opensInNewTab")}</span>
                 </Button>
                 <Button
                   variant="outline"
-                  href={arxiv.pdfUrl}
+                  href={publication.arxiv.absUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("publications.pdfCta")}
+                  {t("publications.arxivPreprintCta")}
                   <span className="sr-only"> {tA11y("opensInNewTab")}</span>
                 </Button>
               </div>
             </Card>
-            <div className={styles.posterCard}>
-              <p className={styles.posterLabel}>{t("publications.posterLabel")}</p>
-              <h3 className={styles.posterTitle}>
-                {poster.title}
-              </h3>
-              <p className={styles.posterBody}>{t("publications.posterBody")}</p>
-            </div>
+            {TALK_IDS.map((id) => {
+              const talk = research.talks[id];
+              return (
+                <div key={id} className={styles.posterCard}>
+                  <p className={styles.posterLabel}>
+                    {talk.kind} · {formatYearMonth(talkDates[id].start, locale)}
+                  </p>
+                  <h3 className={styles.posterTitle}>{talk.event}</h3>
+                  <p className={styles.posterBody}>
+                    {talk.detail} · {talk.place}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -111,15 +142,16 @@ export async function ResearchPage() {
             {t("areas.title")}
           </h2>
           <div className={styles.areasGrid}>
-            {AREA_KEYS.map((key) => (
-              <Card key={key} className={styles.areaCard}>
-                <p className={styles.areaMeta}>{t(`areas.items.${key}.meta`)}</p>
-                <h3 className={styles.areaTitle}>
-                  {t(`areas.items.${key}.title`)}
-                </h3>
-                <p className={styles.areaBody}>{t(`areas.items.${key}.body`)}</p>
-              </Card>
-            ))}
+            {RESEARCH_AREA_IDS.map((id) => {
+              const area = research.areas[id];
+              return (
+                <Card key={id} className={styles.areaCard}>
+                  <p className={styles.areaMeta}>{area.meta}</p>
+                  <h3 className={styles.areaTitle}>{area.title}</h3>
+                  <p className={styles.areaBody}>{area.body}</p>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -136,18 +168,12 @@ export async function ResearchPage() {
             </h2>
           </div>
           <div className={styles.timeline}>
-            {profile.education.map(({ key, dates }) => (
-              <div key={key} className={styles.timelineRow}>
-                <span className={styles.timelineDates}>
-                  {dates}
-                </span>
+            {timeline.map(({ id, dates, title, place }) => (
+              <div key={id} className={styles.timelineRow}>
+                <span className={styles.timelineDates}>{dates}</span>
                 <div className={styles.timelineBody}>
-                  <div className={styles.timelineTitle}>
-                    {t(`background.items.${key}.title`)}
-                  </div>
-                  <div className={styles.timelinePlace}>
-                    {t(`background.items.${key}.place`)}
-                  </div>
+                  <div className={styles.timelineTitle}>{title}</div>
+                  <div className={styles.timelinePlace}>{place}</div>
                 </div>
               </div>
             ))}

@@ -1,13 +1,16 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Card, Label } from "@/components";
+import { publication, talkDates } from "@/docs/content/cv";
 import { Link } from "@/i18n/navigation";
-import { profile } from "@/lib/site";
+import { formatYearMonth, getCv } from "@/lib/site";
 import styles from "./home.module.css";
 
 export async function Research() {
   const t = await getTranslations("Home.research");
   const tA11y = await getTranslations("A11y");
-  const { arxiv, paper, poster } = profile.research;
+  const locale = await getLocale();
+  const { research } = getCv(locale);
+  const poster = research.talks.ice9;
 
   return (
     <section id="research" aria-labelledby="research-heading">
@@ -21,29 +24,32 @@ export async function Research() {
               {t("title")}
             </Link>
           </h2>
-          <p className={`body-lg ${styles.researchBody}`}>{t("body")}</p>
+          <p className={`body-lg ${styles.researchBody}`}>{research.homeBody}</p>
         </div>
 
         <div className={styles.researchCards}>
           <Card className={styles.preprintCard}>
-            <Label accent>{t("preprintLabel")}</Label>
-            <h3 className={`h4 ${styles.preprintTitle}`}>{paper.title}</h3>
-            <p className={styles.preprintAuthors}>{paper.authors}</p>
+            <Label accent>{research.publicationLabel}</Label>
+            <h3 className={`h4 ${styles.preprintTitle}`}>{publication.title}</h3>
+            <p className={styles.preprintAuthors}>{publication.authors}</p>
             <a
               className={styles.preprintLink}
-              href={arxiv.absUrl}
+              href={publication.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("preprintLink", {
-                url: arxiv.absUrl.replace(/^https?:\/\//, ""),
+              {t("publicationLink", {
+                url: publication.url.replace(/^https?:\/\//, ""),
               })}
               <span className="sr-only"> {tA11y("opensInNewTab")}</span>
             </a>
           </Card>
           <div className={styles.posterCard}>
-            <p className={`label ${styles.muted}`}>{t("posterLabel")}</p>
-            <h3 className={styles.posterTitle}>{poster.title}</h3>
+            <p className={`label ${styles.muted}`}>
+              {poster.kind} · {poster.place} ·{" "}
+              {formatYearMonth(talkDates.ice9.start, locale)}
+            </p>
+            <h3 className={styles.posterTitle}>{poster.detail}</h3>
           </div>
         </div>
       </div>

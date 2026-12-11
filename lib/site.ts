@@ -1,6 +1,12 @@
 import { profile, type ProfileLocale } from "@/docs/content/profile";
 
-export { localize, profile } from "@/docs/content/profile";
+export { profile } from "@/docs/content/profile";
+export {
+  formatPeriod,
+  formatYearMonth,
+  formatYearRange,
+  getCv,
+} from "@/docs/content/cv";
 
 /** Canonical site origin (no trailing slash). */
 export function getSiteUrl(): string {

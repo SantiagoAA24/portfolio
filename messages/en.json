@@ -32,11 +32,6 @@
   },
   "Home": {
     "hero": {
-      "status": "Open to remote roles · Fullstack + AI",
-      "titleBefore": "Fullstack engineer building ",
-      "titleAccent": "AI products",
-      "titleAfter": ", from database to interface.",
-      "lead": "React, TypeScript and FastAPI on the surface. RAG, OpenAI and computer vision underneath. A physicist by training, with a published paper in quantum machine learning.",
       "ctaCv": "Download CV (EN) ↓",
       "ctaContact": "Contact me →",
       "portraitAlt": "Portrait of {name}",
@@ -46,13 +41,7 @@
         "stackKey": "stack",
         "aiKey": "ai",
         "researchKey": "research",
-        "statusKey": "status",
-        "statusValue": "open to remote"
-      },
-      "stats": {
-        "shippingCaption": "Shipping products since",
-        "countriesCaption": "Countries with clients · CO · US · MX",
-        "arxivCaption": "arXiv preprint in quantum ML"
+        "statusKey": "status"
       }
     },
     "work": {
@@ -67,9 +56,9 @@
       "body": "A small RAG assistant over my CV, projects and notes, built with OpenAI and Pinecone. Try a question and see which sources it cites.",
       "terminalTitle": "portfolio-rag",
       "sampleQuestion": "What has Santiago shipped with LLMs?",
-      "sampleAnswer": "He designed and built an OpenAI-powered chatbot that mixes semantic search with structured queries to answer questions and generate reports, and integrated computer-vision models into industrial control interfaces.",
-      "citation1": "[1] Energy-sector chatbot",
-      "citation2": "[2] Candelasoft · vision",
+      "sampleAnswer": "He designed and built an LLM assistant end to end, with tool-calling and RAG, that is in production for an Ecopetrol Group platform. Users ask plain-language questions about contracts and processes, and the assistant can turn them into charts and Excel exports.",
+      "citation1": "[1] PRISMA · AI assistant",
+      "citation2": "[2] CV · Intelisoft",
       "suggestion1": "Tell me about the paper",
       "suggestion2": "What stack does he use?",
       "inputAria": "Ask a question",
@@ -86,31 +75,25 @@
         "upstream": "The assistant hit an upstream error. Try again in a moment.",
         "unknown": "Something went wrong. Try again."
       },
-      "profileSource": "Profile"
+      "profileSource": "Profile",
+      "profileSections": {
+        "experience": "Experience",
+        "projects": "Independent projects",
+        "research": "Research",
+        "publication": "Publication",
+        "talks": "Talks",
+        "education": "Education",
+        "skills": "Skills"
+      }
     },
     "research": {
       "label": "03 — Research",
       "title": "From quantum states to production code.",
-      "body": "I studied physics at Universidad Nacional de Colombia and spent two years in quantum computing research. It shows in how I work: first principles, measured results, and clear explanations.",
-      "preprintLabel": "Preprint · arXiv · Feb 2025",
-      "preprintLink": "{url} →",
-      "posterLabel": "Poster · ICE-9 · Tenerife · Nov 2024"
+      "publicationLink": "{url} →"
     },
     "stack": {
       "label": "04 — Stack",
-      "title": "What I reach for.",
-      "frontend": {
-        "title": "Frontend"
-      },
-      "backend": {
-        "title": "Backend"
-      },
-      "ai": {
-        "title": "AI"
-      },
-      "infra": {
-        "title": "Infra"
-      }
+      "title": "What I reach for."
     },
     "notes": {
       "label": "05 — Notes",
@@ -135,13 +118,7 @@
     "titleAccent": "talk.",
     "lead": "Looking for a remote fullstack role where AI is part of the product — not a slide deck afterthought.",
     "portraitAlt": "Portrait of {name}",
-    "role": "Fullstack engineer · React, FastAPI, AI",
     "lookingForLabel": "What I'm looking for",
-    "lookingFor": {
-      "remote": "Remote fullstack roles",
-      "ai": "Products where AI is essential, not decorative",
-      "english": "English-speaking teams"
-    },
     "rows": {
       "email": "Email",
       "linkedin": "LinkedIn",
@@ -152,8 +129,6 @@
     },
     "linkedin": "{handle} ↗",
     "github": "{handle} ↗",
-    "languages": "Spanish (native) · English (B2+)",
-    "availability": "[add your start date]",
     "cvEn": "CV · English ↓",
     "cvEs": "CV · Español ↓",
     "form": {
@@ -181,71 +156,26 @@
   },
   "Research": {
     "metaTitle": "Research",
-    "metaDescription": "Quantum machine learning research: arXiv preprint and ICE-9 poster.",
+    "metaDescription": "Quantum machine learning research: paper in Physical Review A, ICE-9 poster and Qiskit Fall Fest talk.",
     "breadcrumbHome": "← home",
     "breadcrumbCurrent": " / research",
     "label": "RESEARCH",
     "titleBefore": "From quantum states to ",
     "titleAccent": "production code.",
-    "lead": "Before building products, I spent two years researching quantum machine learning at Universidad Nacional de Colombia. Here is what I published, and how that way of thinking shapes my engineering.",
-    "stats": {
-      "preprintsCaption": "ArXiv preprint",
-      "posterCaption": "International poster · Tenerife",
-      "yearsCaption": "Quantum computing research",
-      "degreeValue": "Physics"
-    },
     "publications": {
       "label": "01 — Publications",
-      "title": "Paper and poster.",
-      "paperLabel": "Preprint · arXiv · Submitted Feb 5, 2025",
+      "title": "Paper and talks.",
       "paperSummary": "[A plain-language summary in two or three sentences, written for someone who is not a physicist: what problem the paper tackles and what you found.]",
-      "arxivCta": "Read on arXiv →",
-      "pdfCta": "PDF ↓",
-      "posterLabel": "Poster · International conference",
-      "posterBody": "ICE-9: Quantum Information in Spain. Puerto de la Cruz, Tenerife, November 11 to 15, 2024."
+      "doiCta": "Read in Physical Review A →",
+      "arxivPreprintCta": "Preprint on arXiv →"
     },
     "areas": {
       "label": "02 — Research areas",
-      "title": "Three lines of work.",
-      "items": {
-        "qaoa": {
-          "meta": "01 · QAOA · VQE",
-          "title": "Decision diagrams for variational algorithms",
-          "body": "Benchmarked decision diagrams for simulating variational quantum algorithms, measuring computational efficiency and scalability."
-        },
-        "nqfs": {
-          "meta": "02 · NQFS",
-          "title": "Neural-network quantum field states",
-          "body": "Investigated machine learning approaches to many-body quantum systems, simulating bosonic models in continuum field theory."
-        },
-        "vqdd": {
-          "meta": "03 · VQDD",
-          "title": "Variational quantum decision diagrams",
-          "body": "Developed quantum state simulation methods with automatic differentiation for parameter optimization and better performance."
-        }
-      }
+      "title": "Three lines of work."
     },
     "background": {
       "label": "03 — Background",
-      "title": "Education and training.",
-      "items": {
-        "physics": {
-          "title": "Physics",
-          "place": "Universidad Nacional de Colombia"
-        },
-        "researcher": {
-          "title": "Quantum computing researcher",
-          "place": "Superconductivity and Nanotechnology group, Universidad Nacional de Colombia"
-        },
-        "ai": {
-          "title": "Microdegree in Artificial Intelligence",
-          "place": "Fusemachines"
-        },
-        "diploma": {
-          "title": "Diploma in programming, web applications",
-          "place": "Ministerio de Tecnologías de la Información y las Comunicaciones and Universidad de Caldas"
-        }
-      }
+      "title": "Education and training."
     },
     "principles": {
       "label": "04 — How it shapes my engineering",

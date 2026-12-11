@@ -1,12 +1,15 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button, Stat } from "@/components";
-import { cvPath, PERSON, profile } from "@/lib/site";
+import { HERO_STAT_IDS } from "@/docs/content/cv";
+import { cvPath, getCv, PERSON } from "@/lib/site";
 import styles from "./home.module.css";
 
 export async function Hero() {
   const t = await getTranslations("Home.hero");
   const locale = await getLocale();
+  const cv = getCv(locale);
+  const { hero } = cv;
 
   return (
     <section aria-labelledby="hero-heading">
@@ -14,14 +17,14 @@ export async function Hero() {
         <div className={styles.heroCopy}>
           <div className={styles.heroStatus}>
             <span className={styles.heroStatusDot} aria-hidden />
-            <span className={styles.heroStatusLabel}>{t("status")}</span>
+            <span className={styles.heroStatusLabel}>{hero.status}</span>
           </div>
           <h1 id="hero-heading" className={`h1 ${styles.heroTitle}`}>
-            {t("titleBefore")}
-            <span className={styles.accent}>{t("titleAccent")}</span>
-            {t("titleAfter")}
+            {hero.titleBefore}
+            <span className={styles.accent}>{hero.titleAccent}</span>
+            {hero.titleAfter}
           </h1>
-          <p className={styles.heroLead}>{t("lead")}</p>
+          <p className={styles.heroLead}>{hero.lead}</p>
           <div className={styles.heroCtas}>
             <Button variant="primary" href={cvPath(locale)}>
               {t("ctaCv")}
@@ -43,19 +46,16 @@ export async function Hero() {
           />
           <div className={styles.whoami} aria-label={t("whoami.prompt")}>
             <div className={styles.whoamiPrompt}>{t("whoami.prompt")}</div>
-            <WhoamiRow label={t("whoami.locationKey")} value={PERSON.location} />
-            <WhoamiRow
-              label={t("whoami.stackKey")}
-              value={profile.whoami.stack}
-            />
-            <WhoamiRow label={t("whoami.aiKey")} value={profile.whoami.ai} />
+            <WhoamiRow label={t("whoami.locationKey")} value={cv.location} />
+            <WhoamiRow label={t("whoami.stackKey")} value={hero.whoami.stack} />
+            <WhoamiRow label={t("whoami.aiKey")} value={hero.whoami.ai} />
             <WhoamiRow
               label={t("whoami.researchKey")}
-              value={`arXiv:${profile.research.arxiv.id}`}
+              value={hero.whoami.research}
             />
             <WhoamiRow
               label={t("whoami.statusKey")}
-              value={t("whoami.statusValue")}
+              value={hero.whoami.status}
               accent
             />
           </div>
@@ -64,24 +64,18 @@ export async function Hero() {
 
       <div className={styles.statsBand}>
         <div className={`${styles.inner} ${styles.statsInner}`}>
-          <div className={styles.statCell}>
-            <Stat
-              value={profile.stats.shippingSince}
-              caption={t("stats.shippingCaption")}
-            />
-          </div>
-          <div className={`${styles.statCell} ${styles.statCellDivider}`}>
-            <Stat
-              value={profile.stats.clientCountries}
-              caption={t("stats.countriesCaption")}
-            />
-          </div>
-          <div className={`${styles.statCell} ${styles.statCellDivider}`}>
-            <Stat
-              value={profile.stats.preprints}
-              caption={t("stats.arxivCaption")}
-            />
-          </div>
+          {HERO_STAT_IDS.map((id, index) => (
+            <div
+              key={id}
+              className={
+                index > 0
+                  ? `${styles.statCell} ${styles.statCellDivider}`
+                  : styles.statCell
+              }
+            >
+              <Stat value={hero.stats[id].value} caption={hero.stats[id].caption} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

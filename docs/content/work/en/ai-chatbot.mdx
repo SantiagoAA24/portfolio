@@ -1,37 +1,39 @@
 ---
-title: "AI chatbot for enterprise data"
+title: "AI assistant for enterprise data"
 titleAccent: "enterprise data"
-lead: "A chatbot that answers questions and generates reports by combining semantic search with structured queries, built end to end on the OpenAI API."
+lead: "An LLM assistant with tool-calling and RAG that answers plain-language questions about contracts and processes, designed and built end to end and now in production."
 category: "CASE STUDY · AI"
 order: 1
 role: "Designed and built end to end"
-context: "Energy-sector engineering platform"
+context: "PRISMA · CENIT (Ecopetrol Group) contractor"
 metaThird:
   label: "STATUS"
-  value: "Deploying on Azure"
+  value: "In production"
   accent: true
 stackSummary:
   - "OpenAI API"
   - "React"
-  - ".NET API"
-  - "Azure"
+  - "TypeScript"
+  - ".NET Web API"
+  - "RAG"
 builtWith:
   - "OpenAI API"
   - "React"
-  - ".NET API"
-  - "Azure"
+  - "TypeScript"
+  - ".NET Web API"
+  - "RAG"
 architecture:
-  caption: "Semantic search finds the right context; structured queries return exact figures. The model combines both to answer in plain language or draft a report."
+  caption: "Tool calls reach the platform's existing API endpoints within each user's permissions; RAG retrieves context from unstructured documents. The model combines both to answer in plain language, or as a chart or an Excel export."
   rows:
     -
       - label: "User question"
       - parallel:
-          - label: "Semantic search"
+          - label: "Tool calling · platform APIs"
             accent: true
-          - label: "Structured queries"
+          - label: "RAG · vector database"
             accent: true
       - label: "LLM · OpenAI API"
-      - label: "Answer or report"
+      - label: "Answer, chart or Excel"
 next:
   kind: "case"
   slug: "robotics-interfaces"
@@ -39,22 +41,22 @@ next:
   title: "Control interfaces for robots and vision models"
 contactHeadline: "Want something like this in your product?"
 home:
-  meta: "01 · Energy-sector engineering platform"
-  summary: "Designed and built end to end with the OpenAI API. It combines semantic search with structured queries to answer questions and generate reports automatically. Now deploying on Azure."
+  meta: "01 · PRISMA · Ecopetrol Group platform"
+  summary: "Designed and built end to end: a dedicated .NET Web API orchestrates the LLM, tool calls over the platform's APIs and RAG, so users ask plain-language questions instead of navigating complex screens and filters. Now in production."
   chips:
     - "OpenAI API"
     - "React"
-    - ".NET API"
-    - "Azure"
+    - ".NET Web API"
+    - "RAG"
   pipeline:
     - label: "Question"
     - parallel:
-        - label: "Semantic search"
+        - label: "Tool calling"
           accent: true
-        - label: "Structured queries"
+        - label: "RAG"
           accent: true
     - label: "LLM"
-    - label: "Answer / report"
+    - label: "Answer / chart"
   outcome: "[add a measurable result]"
 ---
 
@@ -62,7 +64,7 @@ home:
 
 ## Context
 
-I joined the frontend of an internal engineering-process platform for a contractor in the energy sector. Over two phases I built the React interface against a .NET REST backend and helped design the database’s entity-relationship model. The chatbot came next: [explain how the idea came up and who asked for it].
+I built the React/TypeScript frontend of PRISMA, a multi-role platform for a CENIT (Ecopetrol Group) contractor that runs contracts, service orders, management of change (MOC) and technical queries. It integrates 5 .NET REST APIs behind a single interface, and I co-designed its entity-relationship data model. The assistant came next: [explain how the idea came up and who asked for it].
 
 </Section>
 
@@ -70,7 +72,7 @@ I joined the frontend of an internal engineering-process platform for a contract
 
 ## The problem
 
-[In two or three sentences: what people needed to find or produce, and why it was slow or manual before.]
+Answering questions about contracts and processes meant navigating complex screens and filters, and some cross-process questions were not covered by any single screen. [Add who needed these answers and how often.]
 
 </Section>
 
@@ -78,11 +80,12 @@ I joined the frontend of an internal engineering-process platform for a contract
 
 ## What I built
 
-1. Semantic search over enterprise data to retrieve the right context for each question
-2. Structured queries for exact figures that a language model should not guess
-3. Automatic report generation from the combined results
-4. OpenAI API integration and the chat interface in React, from design to implementation
-5. Deployment on Azure, currently in progress
+1. A dedicated .NET Web API that orchestrates the LLM (OpenAI, model-agnostic), tool calls and RAG
+2. Tool-calling over the platform's existing API endpoints, within each user's permissions, so the assistant can combine several endpoints to answer cross-process questions
+3. Context-aware guidance: the assistant guides users step by step based on where they are in the app
+4. Analytical answers: questions turned into charts and Excel exports
+5. A RAG pipeline over unstructured documents (embeddings + vector database) for semantic Q&A and for grouping documents by topic
+6. Now in production on the platform
 
 </Section>
 
@@ -93,7 +96,7 @@ I joined the frontend of an internal engineering-process platform for a contract
 <Decisions>
 <Callout>
 
-### Why semantic search and structured queries together
+### Why tool-calling and RAG together
 
 [Explain the trade-off: what each approach does well and where it fails on its own.]
 
@@ -102,7 +105,7 @@ I joined the frontend of an internal engineering-process platform for a contract
 
 ### How the answers stay grounded
 
-[Describe how you reduced made-up answers: sources, validation, limits on what the model can claim.]
+[Describe how you reduced made-up answers: user permissions, sources, limits on what the model can claim.]
 
 </Callout>
 <Callout>
@@ -130,8 +133,9 @@ I joined the frontend of an internal engineering-process platform for a contract
 <BuiltWith>
   <Chip>OpenAI API</Chip>
   <Chip>React</Chip>
-  <Chip>.NET API</Chip>
-  <Chip>Azure</Chip>
+  <Chip>TypeScript</Chip>
+  <Chip>.NET Web API</Chip>
+  <Chip>RAG</Chip>
 </BuiltWith>
 
 </Section>

@@ -32,11 +32,6 @@
   },
   "Home": {
     "hero": {
-      "status": "Abierto a roles remotos · Fullstack + IA",
-      "titleBefore": "Ingeniero fullstack construyendo ",
-      "titleAccent": "productos de IA",
-      "titleAfter": ", de la base de datos a la interfaz.",
-      "lead": "React, TypeScript y FastAPI en la superficie. RAG, OpenAI y visión por computadora debajo. Físico de formación, con un artículo publicado en machine learning cuántico.",
       "ctaCv": "Descargar CV (ES) ↓",
       "ctaContact": "Contáctame →",
       "portraitAlt": "Retrato de {name}",
@@ -46,13 +41,7 @@
         "stackKey": "stack",
         "aiKey": "ia",
         "researchKey": "research",
-        "statusKey": "status",
-        "statusValue": "abierto a remoto"
-      },
-      "stats": {
-        "shippingCaption": "Entregando productos desde",
-        "countriesCaption": "Países con clientes · CO · US · MX",
-        "arxivCaption": "Preprint arXiv en ML cuántico"
+        "statusKey": "status"
       }
     },
     "work": {
@@ -67,9 +56,9 @@
       "body": "Un asistente RAG pequeño sobre mi CV, proyectos y notas, con OpenAI y Pinecone. Prueba una pregunta y mira qué fuentes cita.",
       "terminalTitle": "portfolio-rag",
       "sampleQuestion": "¿Qué ha entregado Santiago con LLMs?",
-      "sampleAnswer": "Diseñó y construyó un chatbot impulsado por OpenAI que mezcla búsqueda semántica con consultas estructuradas para responder preguntas y generar reportes, e integró modelos de visión por computadora en interfaces de control industrial.",
-      "citation1": "[1] Chatbot del sector energético",
-      "citation2": "[2] Candelasoft · visión",
+      "sampleAnswer": "Diseñó y construyó de punta a punta un asistente LLM, con tool-calling y RAG, que está en producción para una plataforma del Grupo Ecopetrol. Los usuarios hacen preguntas en lenguaje natural sobre contratos y procesos, y el asistente puede convertirlas en gráficos y exportes a Excel.",
+      "citation1": "[1] PRISMA · asistente de IA",
+      "citation2": "[2] CV · Intelisoft",
       "suggestion1": "Cuéntame sobre el paper",
       "suggestion2": "¿Qué stack usa?",
       "inputAria": "Haz una pregunta",
@@ -86,31 +75,25 @@
         "upstream": "El asistente tuvo un error aguas arriba. Inténtalo en un momento.",
         "unknown": "Algo salió mal. Inténtalo de nuevo."
       },
-      "profileSource": "Perfil"
+      "profileSource": "Perfil",
+      "profileSections": {
+        "experience": "Experiencia",
+        "projects": "Proyectos independientes",
+        "research": "Investigación",
+        "publication": "Publicación",
+        "talks": "Charlas",
+        "education": "Educación",
+        "skills": "Habilidades"
+      }
     },
     "research": {
       "label": "03 — Investigación",
       "title": "De estados cuánticos a código en producción.",
-      "body": "Estudié física en la Universidad Nacional de Colombia y pasé dos años en investigación de computación cuántica. Se nota en cómo trabajo: primeros principios, resultados medidos y explicaciones claras.",
-      "preprintLabel": "Preprint · arXiv · Feb 2025",
-      "preprintLink": "{url} →",
-      "posterLabel": "Póster · ICE-9 · Tenerife · Nov 2024"
+      "publicationLink": "{url} →"
     },
     "stack": {
       "label": "04 — Stack",
-      "title": "A lo que recurro.",
-      "frontend": {
-        "title": "Frontend"
-      },
-      "backend": {
-        "title": "Backend"
-      },
-      "ai": {
-        "title": "IA"
-      },
-      "infra": {
-        "title": "Infra"
-      }
+      "title": "A lo que recurro."
     },
     "notes": {
       "label": "05 — Notas",
@@ -135,13 +118,7 @@
     "titleAccent": "ya.",
     "lead": "Busco un rol fullstack remoto donde la IA sea parte del producto — no un afterthought en una diapositiva.",
     "portraitAlt": "Retrato de {name}",
-    "role": "Ingeniero fullstack · React, FastAPI, IA",
     "lookingForLabel": "Qué busco",
-    "lookingFor": {
-      "remote": "Roles fullstack remotos",
-      "ai": "Productos donde la IA sea esencial, no decorativa",
-      "english": "Equipos que trabajen en inglés"
-    },
     "rows": {
       "email": "Email",
       "linkedin": "LinkedIn",
@@ -152,8 +129,6 @@
     },
     "linkedin": "{handle} ↗",
     "github": "{handle} ↗",
-    "languages": "Español (nativo) · Inglés (B2+)",
-    "availability": "[add your start date]",
     "cvEn": "CV · English ↓",
     "cvEs": "CV · Español ↓",
     "form": {
@@ -181,71 +156,26 @@
   },
   "Research": {
     "metaTitle": "Investigación",
-    "metaDescription": "Investigación en machine learning cuántico: preprint arXiv y póster ICE-9.",
+    "metaDescription": "Investigación en machine learning cuántico: artículo en Physical Review A, póster en ICE-9 y charla en Qiskit Fall Fest.",
     "breadcrumbHome": "← inicio",
     "breadcrumbCurrent": " / investigación",
     "label": "INVESTIGACIÓN",
     "titleBefore": "De estados cuánticos a ",
     "titleAccent": "código en producción.",
-    "lead": "Antes de construir productos, pasé dos años investigando machine learning cuántico en la Universidad Nacional de Colombia. Aquí está lo que publiqué, y cómo esa forma de pensar marca mi ingeniería.",
-    "stats": {
-      "preprintsCaption": "Preprint arXiv",
-      "posterCaption": "Póster internacional · Tenerife",
-      "yearsCaption": "Investigación en computación cuántica",
-      "degreeValue": "Física"
-    },
     "publications": {
       "label": "01 — Publicaciones",
-      "title": "Paper y póster.",
-      "paperLabel": "Preprint · arXiv · Enviado el 5 feb 2025",
+      "title": "Paper y charlas.",
       "paperSummary": "[Un resumen en lenguaje claro, en dos o tres oraciones, para alguien que no es físico: qué problema aborda el paper y qué encontraste.]",
-      "arxivCta": "Leer en arXiv →",
-      "pdfCta": "PDF ↓",
-      "posterLabel": "Póster · Conferencia internacional",
-      "posterBody": "ICE-9: Quantum Information in Spain. Puerto de la Cruz, Tenerife, del 11 al 15 de noviembre de 2024."
+      "doiCta": "Leer en Physical Review A →",
+      "arxivPreprintCta": "Preprint en arXiv →"
     },
     "areas": {
       "label": "02 — Áreas de investigación",
-      "title": "Tres líneas de trabajo.",
-      "items": {
-        "qaoa": {
-          "meta": "01 · QAOA · VQE",
-          "title": "Diagramas de decisión para algoritmos variacionales",
-          "body": "Evalué diagramas de decisión para simular algoritmos cuánticos variacionales, midiendo eficiencia computacional y escalabilidad."
-        },
-        "nqfs": {
-          "meta": "02 · NQFS",
-          "title": "Estados de campo cuántico con redes neuronales",
-          "body": "Investigué enfoques de machine learning para sistemas cuánticos de muchos cuerpos, simulando modelos bosónicos en teoría de campos continua."
-        },
-        "vqdd": {
-          "meta": "03 · VQDD",
-          "title": "Diagramas de decisión cuánticos variacionales",
-          "body": "Desarrollé métodos de simulación de estados cuánticos con diferenciación automática para optimizar parámetros y mejorar el rendimiento."
-        }
-      }
+      "title": "Tres líneas de trabajo."
     },
     "background": {
       "label": "03 — Trayectoria",
-      "title": "Formación y entrenamiento.",
-      "items": {
-        "physics": {
-          "title": "Física",
-          "place": "Universidad Nacional de Colombia"
-        },
-        "researcher": {
-          "title": "Investigador en computación cuántica",
-          "place": "Grupo de Superconductividad y Nanotecnología, Universidad Nacional de Colombia"
-        },
-        "ai": {
-          "title": "Microgrado en Inteligencia Artificial",
-          "place": "Fusemachines"
-        },
-        "diploma": {
-          "title": "Diplomado en programación, aplicaciones web",
-          "place": "Ministerio de Tecnologías de la Información y las Comunicaciones y Universidad de Caldas"
-        }
-      }
+      "title": "Formación y entrenamiento."
     },
     "principles": {
       "label": "04 — Cómo marca mi ingeniería",

@@ -1,13 +1,13 @@
+import { SKILL_GROUP_IDS } from "@/docs/content/cv";
 import { getPathname } from "@/i18n/navigation";
-import { getSiteUrl, PERSON, personImageUrl } from "@/lib/site";
-import { getTranslations } from "next-intl/server";
+import { getCv, getSiteUrl, PERSON, personImageUrl } from "@/lib/site";
 
 type Props = {
   locale: string;
 };
 
 export async function PersonJsonLd({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: "Contact" });
+  const cv = getCv(locale);
   const url = `${getSiteUrl()}${getPathname({ locale, href: "/" })}`;
 
   const data = {
@@ -18,7 +18,13 @@ export async function PersonJsonLd({ locale }: Props) {
     url,
     image: personImageUrl(),
     email: PERSON.email,
-    jobTitle: t("role"),
+    jobTitle: cv.headline,
+    description: cv.summary,
+    knowsAbout: SKILL_GROUP_IDS.flatMap((id) => cv.skills[id].items),
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: cv.education.physics.institution,
+    },
     sameAs: [PERSON.linkedInUrl, PERSON.githubUrl],
     address: {
       "@type": "PostalAddress",

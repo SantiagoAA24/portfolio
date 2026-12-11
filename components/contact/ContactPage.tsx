@@ -1,16 +1,16 @@
 import { Button, Label } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { cvPath, PERSON, profile } from "@/lib/site";
-import { getTranslations } from "next-intl/server";
+import { cvPath, getCv, PERSON, profile } from "@/lib/site";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ContactForm } from "./ContactForm";
 import styles from "./contact.module.css";
 
-const LOOKING_FOR_KEYS = ["remote", "ai", "english"] as const;
-
 export async function ContactPage() {
   const t = await getTranslations("Contact");
   const tA11y = await getTranslations("A11y");
+  const locale = await getLocale();
+  const cv = getCv(locale);
   const email = PERSON.email;
 
   return (
@@ -49,7 +49,7 @@ export async function ContactPage() {
             />
             <div>
               <div className={styles.fullName}>{PERSON.fullName}</div>
-              <div className={styles.role}>{t("role")}</div>
+              <div className={styles.role}>{cv.contact.role}</div>
             </div>
           </div>
 
@@ -58,9 +58,9 @@ export async function ContactPage() {
               <Label accent>{t("lookingForLabel")}</Label>
             </div>
             <ul className={styles.lookingForList}>
-              {LOOKING_FOR_KEYS.map((key) => (
-                <li key={key} className={styles.lookingForItem}>
-                  {t(`lookingFor.${key}`)}
+              {cv.contact.lookingFor.map((item) => (
+                <li key={item} className={styles.lookingForItem}>
+                  {item}
                 </li>
               ))}
             </ul>
@@ -107,20 +107,22 @@ export async function ContactPage() {
               <dt className={styles.rowLabel}>{t("rows.location")}</dt>
               <dd>
                 <span className={styles.rowValue}>
-                  {PERSON.location} · {PERSON.timezone}
+                  {cv.location} · {cv.remote}
                 </span>
               </dd>
             </div>
             <div className={styles.row}>
               <dt className={styles.rowLabel}>{t("rows.languages")}</dt>
               <dd>
-                <span className={styles.rowValue}>{t("languages")}</span>
+                <span className={styles.rowValue}>{cv.contact.languages}</span>
               </dd>
             </div>
             <div className={styles.row}>
               <dt className={styles.rowLabel}>{t("rows.availability")}</dt>
               <dd>
-                <span className={styles.rowValue}>{t("availability")}</span>
+                <span className={styles.rowValue}>
+                  {cv.contact.availability}
+                </span>
               </dd>
             </div>
           </dl>

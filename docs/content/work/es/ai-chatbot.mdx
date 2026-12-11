@@ -1,37 +1,39 @@
 ---
-title: "Chatbot de IA para datos empresariales"
+title: "Asistente de IA para datos empresariales"
 titleAccent: "datos empresariales"
-lead: "Un chatbot que responde preguntas y genera reportes combinando búsqueda semántica con consultas estructuradas, construido de punta a punta con la API de OpenAI."
+lead: "Un asistente LLM con tool-calling y RAG que responde preguntas en lenguaje natural sobre contratos y procesos, diseñado y construido de punta a punta y hoy en producción."
 category: "CASO DE ESTUDIO · IA"
 order: 1
 role: "Diseñado y construido de punta a punta"
-context: "Plataforma de ingeniería del sector energético"
+context: "PRISMA · contratista de CENIT (Grupo Ecopetrol)"
 metaThird:
   label: "ESTADO"
-  value: "Desplegando en Azure"
+  value: "En producción"
   accent: true
 stackSummary:
   - "OpenAI API"
   - "React"
-  - ".NET API"
-  - "Azure"
+  - "TypeScript"
+  - ".NET Web API"
+  - "RAG"
 builtWith:
   - "OpenAI API"
   - "React"
-  - ".NET API"
-  - "Azure"
+  - "TypeScript"
+  - ".NET Web API"
+  - "RAG"
 architecture:
-  caption: "La búsqueda semántica encuentra el contexto correcto; las consultas estructuradas devuelven cifras exactas. El modelo combina ambas para responder en lenguaje claro o redactar un reporte."
+  caption: "Las llamadas a herramientas consultan los endpoints existentes de la API de la plataforma dentro de los permisos de cada usuario; el RAG recupera contexto de documentos no estructurados. El modelo combina ambos para responder en lenguaje natural, o con un gráfico o un exporte a Excel."
   rows:
     -
       - label: "Pregunta del usuario"
       - parallel:
-          - label: "Búsqueda semántica"
+          - label: "Tool calling · APIs de la plataforma"
             accent: true
-          - label: "Consultas estructuradas"
+          - label: "RAG · base de datos vectorial"
             accent: true
       - label: "LLM · OpenAI API"
-      - label: "Respuesta o reporte"
+      - label: "Respuesta, gráfico o Excel"
 next:
   kind: "case"
   slug: "robotics-interfaces"
@@ -39,22 +41,22 @@ next:
   title: "Interfaces de control para robots y modelos de visión"
 contactHeadline: "¿Quieres algo así en tu producto?"
 home:
-  meta: "01 · Plataforma de ingeniería del sector energético"
-  summary: "Diseñado y construido de punta a punta con la API de OpenAI. Combina búsqueda semántica con consultas estructuradas para responder preguntas y generar reportes automáticamente. Actualmente en despliegue sobre Azure."
+  meta: "01 · PRISMA · Plataforma del Grupo Ecopetrol"
+  summary: "Diseñado y construido de punta a punta: una Web API dedicada en .NET orquesta el LLM, las llamadas a herramientas sobre las APIs de la plataforma y el RAG, para que los usuarios hagan preguntas en lenguaje natural en lugar de navegar pantallas y filtros complejos. Hoy en producción."
   chips:
     - "OpenAI API"
     - "React"
-    - ".NET API"
-    - "Azure"
+    - ".NET Web API"
+    - "RAG"
   pipeline:
     - label: "Pregunta"
     - parallel:
-        - label: "Búsqueda semántica"
+        - label: "Tool calling"
           accent: true
-        - label: "Consultas estructuradas"
+        - label: "RAG"
           accent: true
     - label: "LLM"
-    - label: "Respuesta / reporte"
+    - label: "Respuesta / gráfico"
   outcome: "[añadir un resultado medible]"
 ---
 
@@ -62,7 +64,7 @@ home:
 
 ## Contexto
 
-Entré al frontend de una plataforma interna de procesos de ingeniería para un contratista del sector energético. En dos fases construí la interfaz React contra un backend REST en .NET y ayudé a diseñar el modelo entidad-relación de la base de datos. Después vino el chatbot: [explica cómo surgió la idea y quién la pidió].
+Construí el frontend en React/TypeScript de PRISMA, una plataforma multirrol para un contratista de CENIT (Grupo Ecopetrol) que gestiona contratos, órdenes de servicio, gestión del cambio (MOC) y consultas técnicas. Integra 5 APIs REST en .NET detrás de una sola interfaz, y codiseñé su modelo de datos entidad-relación. Después vino el asistente: [explica cómo surgió la idea y quién la pidió].
 
 </Section>
 
@@ -70,7 +72,7 @@ Entré al frontend de una plataforma interna de procesos de ingeniería para un 
 
 ## El problema
 
-[En dos o tres oraciones: qué necesitaban encontrar o producir las personas, y por qué era lento o manual antes.]
+Responder preguntas sobre contratos y procesos obligaba a navegar pantallas y filtros complejos, y algunas preguntas que cruzan procesos no las cubría ninguna pantalla por sí sola. [Añade quién necesitaba esas respuestas y con qué frecuencia.]
 
 </Section>
 
@@ -78,11 +80,12 @@ Entré al frontend de una plataforma interna de procesos de ingeniería para un 
 
 ## Qué construí
 
-1. Búsqueda semántica sobre datos empresariales para recuperar el contexto correcto de cada pregunta
-2. Consultas estructuradas para cifras exactas que un modelo de lenguaje no debería adivinar
-3. Generación automática de reportes a partir de los resultados combinados
-4. Integración con la API de OpenAI y la interfaz de chat en React, del diseño a la implementación
-5. Despliegue en Azure, actualmente en curso
+1. Una Web API dedicada en .NET que orquesta el LLM (OpenAI, agnóstico al modelo), las llamadas a herramientas y el RAG
+2. Tool-calling sobre los endpoints existentes de la API de la plataforma, dentro de los permisos de cada usuario, para que el asistente combine varios endpoints y responda preguntas que cruzan procesos
+3. Guía consciente del contexto: el asistente acompaña a los usuarios paso a paso según dónde están en la aplicación
+4. Respuestas analíticas: preguntas convertidas en gráficos y exportes a Excel
+5. Un pipeline de RAG sobre documentos no estructurados (embeddings + base de datos vectorial) para preguntas y respuestas semánticas y para agrupar documentos por tema
+6. Hoy en producción en la plataforma
 
 </Section>
 
@@ -93,7 +96,7 @@ Entré al frontend de una plataforma interna de procesos de ingeniería para un 
 <Decisions>
 <Callout>
 
-### Por qué búsqueda semántica y consultas estructuradas juntas
+### Por qué tool-calling y RAG juntos
 
 [Explica el trade-off: qué hace bien cada enfoque y dónde falla por sí solo.]
 
@@ -102,7 +105,7 @@ Entré al frontend de una plataforma interna de procesos de ingeniería para un 
 
 ### Cómo las respuestas se mantienen ancladas
 
-[Describe cómo redujiste respuestas inventadas: fuentes, validación, límites de lo que el modelo puede afirmar.]
+[Describe cómo redujiste respuestas inventadas: permisos de usuario, fuentes, límites de lo que el modelo puede afirmar.]
 
 </Callout>
 <Callout>
@@ -121,17 +124,18 @@ Entré al frontend de una plataforma interna de procesos de ingeniería para un 
 ## Resultado
 
 <Stats>
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
+  <Stat value="[00]" caption="[añadir un resultado medible]" />
+  <Stat value="[00]" caption="[añadir un resultado medible]" />
+  <Stat value="[00]" caption="[añadir un resultado medible]" />
 </Stats>
 
 <Label className="case-built-with-label">Hecho con</Label>
 <BuiltWith>
   <Chip>OpenAI API</Chip>
   <Chip>React</Chip>
-  <Chip>.NET API</Chip>
-  <Chip>Azure</Chip>
+  <Chip>TypeScript</Chip>
+  <Chip>.NET Web API</Chip>
+  <Chip>RAG</Chip>
 </BuiltWith>
 
 </Section>

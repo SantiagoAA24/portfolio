@@ -3,11 +3,21 @@ import path from "node:path";
 import matter from "gray-matter";
 import { PDFParse } from "pdf-parse";
 import {
-  localize,
-  profile,
-  type EducationKey,
-  type StackColumn,
-} from "../../docs/content/profile";
+  EDUCATION_IDS,
+  EMPLOYER_IDS,
+  formatPeriod,
+  getCv,
+  periods,
+  PROJECT_IDS,
+  publicationCitation,
+  ROLE_IDS,
+  roleEmployer,
+  SKILL_GROUP_IDS,
+  TALK_IDS,
+  talkDates,
+  formatYearMonth,
+} from "../../docs/content/cv";
+import { profile } from "../../docs/content/profile";
 import type { CorpusDocument, CorpusLocale } from "./types";
 
 const LOCALES: CorpusLocale[] = ["en", "es"];
@@ -119,21 +129,26 @@ async function loadCvDocs(): Promise<CorpusDocument[]> {
   return docs;
 }
 
+type ProfileSection =
+  | "experience"
+  | "projects"
+  | "research"
+  | "publication"
+  | "talks"
+  | "education"
+  | "skills";
+
 type Messages = {
   Contact: {
-    role: string;
-    languages: string;
-    rows: Record<"email" | "location" | "languages" | "linkedin" | "github", string>;
+    rows: Record<
+      "email" | "location" | "languages" | "linkedin" | "github" | "availability",
+      string
+    >;
   };
   Home: {
-    stack: { title: string } & Record<StackColumn, { title: string }>;
-    aiDemo: { profileSource: string };
-  };
-  Research: {
-    publications: { title: string; posterBody: string };
-    background: {
-      title: string;
-      items: Record<EducationKey, { title: string; place: string }>;
+    aiDemo: {
+      profileSource: string;
+      profileSections: Record<ProfileSection, string>;
     };
   };
 };
@@ -147,36 +162,70 @@ async function loadMessages(locale: CorpusLocale): Promise<Messages> {
 }
 
 function profileText(locale: CorpusLocale, m: Messages): string {
-  const { person, links, research, stack, education } = profile;
-  const contact = m.Contact;
-  const res = m.Research;
-  const stackColumns = Object.keys(stack) as StackColumn[];
+  const { person, links } = profile;
+  const cv = getCv(locale);
+  const rows = m.Contact.rows;
+  const sections = m.Home.aiDemo.profileSections;
+
+  const experience = EMPLOYER_IDS.flatMap((employerId) => {
+    const employer = cv.employers[employerId];
+    const roles = ROLE_IDS.filter((id) => roleEmployer[id] === employerId);
+    return [
+      `${employer.company} · ${employer.location} · ${formatPeriod(periods[employerId], locale)} (${employer.engagement})`,
+      ...(employer.description ? [employer.description] : []),
+      ...roles.flatMap((roleId) => {
+        const role = cv.roles[roleId];
+        const heading = [role.title, role.context, formatPeriod(periods[roleId], locale)]
+          .filter(Boolean)
+          .join(" · ");
+        return [`- ${heading}`, ...role.highlights.map((h) => `  - ${h}`)];
+      }),
+    ];
+  });
 
   return [
     `${person.fullName} (${person.shortName})`,
-    contact.role,
-    `${contact.rows.email}: ${person.email}`,
-    `${contact.rows.location}: ${person.location} · ${person.timezone}`,
-    `${contact.rows.languages}: ${contact.languages}`,
-    `${contact.rows.linkedin}: ${links.linkedIn.url}`,
-    `${contact.rows.github}: ${links.github.url}`,
+    cv.headline,
+    `${rows.location}: ${cv.location} · ${cv.remote}`,
+    `${rows.email}: ${person.email}`,
+    `${rows.languages}: ${cv.contact.languages}`,
+    `${rows.availability}: ${cv.contact.availability}`,
+    `${rows.linkedin}: ${links.linkedIn.url}`,
+    `${rows.github}: ${links.github.url}`,
     "",
-    m.Home.stack.title,
-    ...stackColumns.map(
-      (col) =>
-        `- ${m.Home.stack[col].title}: ${stack[col]
-          .map((item) => localize(item, locale))
-          .join(", ")}`,
+    cv.summary,
+    "",
+    sections.experience,
+    ...experience,
+    "",
+    sections.projects,
+    ...PROJECT_IDS.map(
+      (id) => `- ${cv.projects[id].name}: ${cv.projects[id].summary}`,
     ),
     "",
-    res.publications.title,
-    `- ${research.paper.title}. ${research.paper.authors}. arXiv:${research.arxiv.id} (${research.arxiv.absUrl})`,
-    `- ${research.poster.title}. ${res.publications.posterBody}`,
+    sections.research,
+    `${cv.research.position.title} · ${cv.research.position.group}, ${cv.research.position.institution} · ${formatPeriod(periods.research, locale)}`,
+    ...cv.research.highlights.map((h) => `- ${h}`),
     "",
-    res.background.title,
-    ...education.map(
-      ({ key, dates }) =>
-        `- ${dates}: ${res.background.items[key].title}, ${res.background.items[key].place}`,
+    sections.publication,
+    publicationCitation,
+    "",
+    sections.talks,
+    ...TALK_IDS.map((id) => {
+      const talk = cv.research.talks[id];
+      return `- ${talk.kind}, ${talk.event}, ${talk.place} (${formatYearMonth(talkDates[id].start, locale)}): ${talk.detail}`;
+    }),
+    "",
+    sections.education,
+    ...EDUCATION_IDS.map((id) => {
+      const item = cv.education[id];
+      const note = item.note ? ` · ${item.note}` : "";
+      return `- ${item.title}, ${item.institution} · ${formatPeriod(periods[id], locale)}${note}`;
+    }),
+    "",
+    sections.skills,
+    ...SKILL_GROUP_IDS.map(
+      (id) => `- ${cv.skills[id].label}: ${cv.skills[id].items.join(", ")}`,
     ),
   ].join("\n");
 }
