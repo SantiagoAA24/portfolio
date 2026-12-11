@@ -101,6 +101,9 @@ export async function POST(request: Request) {
     });
 
     if (result.error) {
+      console.error(
+        `[contact] Resend rejected the email: ${result.error.name}: ${result.error.message}`,
+      );
       return NextResponse.json(
         { ok: false, error: "send_failed" } satisfies ApiError,
         { status: 502 },
@@ -108,7 +111,11 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error(
+      "[contact] Resend request failed:",
+      error instanceof Error ? error.message : error,
+    );
     return NextResponse.json(
       { ok: false, error: "send_failed" } satisfies ApiError,
       { status: 502 },

@@ -40,6 +40,7 @@ export function buildSystemPrompt(locale: "en" | "es"): string {
     "If the context does not contain enough information, say clearly that you do not know.",
     "Do not invent clients, metrics, employers, or achievements.",
     "Keep answers concise and concrete.",
+    "Format with plain text and only this Markdown: **bold**, *italic*, `code`, and lists with one item per line starting with '- ' or '1. '. Separate paragraphs with a blank line. No headings, tables, links, or images.",
     language,
   ].join(" ");
 }

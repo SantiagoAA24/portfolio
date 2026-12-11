@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { ChatMarkdown } from "./ChatMarkdown";
 import styles from "./home.module.css";
 
 type Citation = {
@@ -323,9 +324,11 @@ export function AiDemoChat({ maxInputChars }: Props) {
               </div>
             ) : (
               <div key={message.id} className={styles.bubbleAssistant}>
-                {message.pending && !message.content
-                  ? t("thinking")
-                  : message.content}
+                {message.pending && !message.content ? (
+                  t("thinking")
+                ) : (
+                  <ChatMarkdown content={message.content} />
+                )}
                 {message.citations.length > 0 ? (
                   <div className={styles.citations}>
                     {message.citations.map((citation, index) => (
