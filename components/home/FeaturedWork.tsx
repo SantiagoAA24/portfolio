@@ -1,13 +1,19 @@
-import { getTranslations } from "next-intl/server";
+import { Fragment } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Chip, Pipeline } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { homeKeyToSlug, type HomeWorkKey } from "@/lib/work";
+import {
+  getAllCaseFrontmatter,
+  type ArchitectureNode,
+  type CaseFrontmatter,
+  type WorkSlug,
+} from "@/lib/work";
 import styles from "./home.module.css";
-
-const caseKeys: HomeWorkKey[] = ["intelisoft", "candelasoft", "akontrol"];
 
 export async function FeaturedWork() {
   const t = await getTranslations("Home.work");
+  const locale = await getLocale();
+  const cases = await getAllCaseFrontmatter(locale);
 
   return (
     <section id="work" aria-labelledby="work-heading">
@@ -19,11 +25,12 @@ export async function FeaturedWork() {
       </div>
 
       <div className={`${styles.inner} ${styles.workList}`}>
-        {caseKeys.map((key, index) => (
+        {cases.map(({ slug, frontmatter }, index) => (
           <WorkCase
-            key={key}
-            caseKey={key}
-            isLast={index === caseKeys.length - 1}
+            key={slug}
+            slug={slug}
+            frontmatter={frontmatter}
+            isLast={index === cases.length - 1}
           />
         ))}
       </div>
@@ -32,16 +39,16 @@ export async function FeaturedWork() {
 }
 
 async function WorkCase({
-  caseKey,
+  slug,
+  frontmatter,
   isLast,
 }: {
-  caseKey: HomeWorkKey;
+  slug: WorkSlug;
+  frontmatter: CaseFrontmatter;
   isLast: boolean;
 }) {
-  const t = await getTranslations(`Home.work.items.${caseKey}`);
-  const tw = await getTranslations("Home.work");
-  const chips = t.raw("chips") as string[];
-  const slug = homeKeyToSlug[caseKey];
+  const t = await getTranslations("Home.work");
+  const { home } = frontmatter;
 
   return (
     <article
@@ -50,66 +57,49 @@ async function WorkCase({
       }
     >
       <div className={styles.workText}>
-        <p className={`meta ${styles.muted}`}>{t("meta")}</p>
-        <h3 className={`h3 ${styles.workTitle}`}>{t("title")}</h3>
-        <p className={`body ${styles.workBody}`}>{t("body")}</p>
+        <p className={`meta ${styles.muted}`}>{home.meta}</p>
+        <h3 className={`h3 ${styles.workTitle}`}>{frontmatter.title}</h3>
+        <p className={`body ${styles.workBody}`}>{home.summary}</p>
       </div>
       <div className={styles.workVisual}>
         <div className={styles.workPipeline}>
-          {caseKey === "intelisoft" ? (
-            <Pipeline aria-hidden>
-              <Pipeline.Step>{t("pipeline.question")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step accent>{t("pipeline.semantic")}</Pipeline.Step>
-              <span className={styles.pipelinePlus} aria-hidden>
-                +
-              </span>
-              <Pipeline.Step accent>{t("pipeline.structured")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.llm")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.answer")}</Pipeline.Step>
-            </Pipeline>
-          ) : null}
-          {caseKey === "candelasoft" ? (
-            <Pipeline aria-hidden>
-              <Pipeline.Step>{t("pipeline.robot")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step accent>{t("pipeline.vision")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.fastapi")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step accent>{t("pipeline.realtime")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.ui")}</Pipeline.Step>
-            </Pipeline>
-          ) : null}
-          {caseKey === "akontrol" ? (
-            <Pipeline aria-hidden>
-              <Pipeline.Step>{t("pipeline.figma")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step accent>{t("pipeline.react")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.fastapi")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step accent>{t("pipeline.postgres")}</Pipeline.Step>
-              <Pipeline.Arrow />
-              <Pipeline.Step>{t("pipeline.docker")}</Pipeline.Step>
-            </Pipeline>
-          ) : null}
+          <Pipeline aria-hidden>
+            {home.pipeline.map((node, index) => (
+              <Fragment key={index}>
+                {index > 0 ? <Pipeline.Arrow /> : null}
+                <PipelineNode node={node} />
+              </Fragment>
+            ))}
+          </Pipeline>
         </div>
         <div className={styles.workChips}>
-          {chips.map((chip) => (
+          {home.chips.map((chip) => (
             <Chip key={chip}>{chip}</Chip>
           ))}
         </div>
         <p className={`meta ${styles.workOutcome}`}>
-          {tw("outcomePrefix")} {tw("outcomePlaceholder")}
+          {t("outcomePrefix")} {home.outcome}
         </p>
         <Link className={styles.workLink} href={`/work/${slug}`}>
-          {tw("caseStudy")}
+          {t("caseStudy")}
         </Link>
       </div>
     </article>
   );
+}
+
+function PipelineNode({ node }: { node: ArchitectureNode }) {
+  if ("parallel" in node) {
+    return node.parallel.map((step, index) => (
+      <Fragment key={step.label}>
+        {index > 0 ? (
+          <span className={styles.pipelinePlus} aria-hidden>
+            +
+          </span>
+        ) : null}
+        <Pipeline.Step accent={step.accent}>{step.label}</Pipeline.Step>
+      </Fragment>
+    ));
+  }
+  return <Pipeline.Step accent={node.accent}>{node.label}</Pipeline.Step>;
 }

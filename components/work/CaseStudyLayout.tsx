@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Button, Label, Pipeline } from "@/components";
 import { Link } from "@/i18n/navigation";
+import { cvPath } from "@/lib/site";
 import type {
   ArchitectureNode,
   CaseFrontmatter,
@@ -203,7 +204,7 @@ export async function CaseStudyLayout({ slug, frontmatter, children }: Props) {
             <Link href="/contact" className="btn btn-primary">
               {t("getInTouch")}
             </Link>
-            <Button variant="outline" href={`/cv/${locale}.pdf`}>
+            <Button variant="outline" href={cvPath(locale)}>
               {t("cv")}
             </Button>
           </div>

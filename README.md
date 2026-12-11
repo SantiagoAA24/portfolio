@@ -37,6 +37,18 @@ Los valores de ejemplo están en [`.env.example`](.env.example).
 
 La ingesta del corpus en Pinecone (`npm run ingest`) se ejecuta en local con `.env`; no forma parte de la imagen Docker.
 
+## Contenido
+
+| Qué | Dónde |
+| --- | --- |
+| Datos del perfil que no se traducen (nombre, email, enlaces, ubicación, arXiv, stats, stack, fechas de formación, rutas del CV) | [`docs/content/profile.ts`](docs/content/profile.ts) |
+| Textos traducibles de la interfaz y del perfil | `messages/en.json`, `messages/es.json` |
+| Casos de estudio (página del caso y tarjeta de la home, bloque `home` del frontmatter) | `docs/content/work/<locale>/<slug>.mdx` |
+| Notas (solo se muestran las que tienen `draft: false`) | `docs/content/notes/<locale>/<slug>.mdx` |
+| CV descargable, también usado por el RAG | `public/cv/en.pdf`, `public/cv/es.pdf` |
+
+Tras cambiar el CV, los casos, las notas o el perfil, vuelve a ejecutar `npm run ingest` para reindexar el chat.
+
 ## Docker
 
 La app se construye con `output: "standalone"` y se sirve con `node server.js` como usuario no root en el puerto 3000.

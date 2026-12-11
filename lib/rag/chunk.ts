@@ -62,7 +62,9 @@ export function documentsToChunks(docs: CorpusDocument[]): ChunkRecord[] {
 
   for (const doc of docs) {
     const cleaned =
-      doc.source === "cv" ? doc.text.trim() : cleanMdxBody(doc.text);
+      doc.source === "work" || doc.source === "notes"
+        ? cleanMdxBody(doc.text)
+        : doc.text.trim();
     const pieces = chunkText(cleaned);
 
     pieces.forEach((text, chunkIndex) => {

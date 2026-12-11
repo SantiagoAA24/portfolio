@@ -11,7 +11,10 @@ export function dedupeSources(chunks: RetrievedChunk[]): ChatSource[] {
     sources.push({
       label: chunk.title,
       source: chunk.source,
-      slug: chunk.source === "cv" ? undefined : chunk.slug,
+      slug:
+        chunk.source === "work" || chunk.source === "notes"
+          ? chunk.slug
+          : undefined,
     });
   }
 
@@ -36,7 +39,7 @@ export function buildSystemPrompt(locale: "en" | "es"): string {
 
   return [
     "You are a portfolio assistant for Santiago Acevedo.",
-    "Answer ONLY using the provided context fragments about his CV, projects, and notes.",
+    "Answer ONLY using the provided context fragments about his profile, CV, projects, and notes.",
     "If the context does not contain enough information, say clearly that you do not know.",
     "Do not invent clients, metrics, employers, or achievements.",
     "Keep answers concise and concrete.",

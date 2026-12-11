@@ -1,10 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { StackColumn } from "@/docs/content/profile";
+import { localize, profile } from "@/lib/site";
 import styles from "./home.module.css";
 
-const columns = ["frontend", "backend", "ai", "infra"] as const;
+const columns = Object.keys(profile.stack) as StackColumn[];
 
 export async function Stack() {
   const t = await getTranslations("Home.stack");
+  const locale = await getLocale();
 
   return (
     <section
@@ -19,7 +22,9 @@ export async function Stack() {
         </h2>
         <div className={styles.stackGrid}>
           {columns.map((col) => {
-            const items = t.raw(`${col}.items`) as string[];
+            const items = profile.stack[col].map((item) =>
+              localize(item, locale),
+            );
             const accent = col === "ai";
             return (
               <div key={col} className={styles.stackCol}>

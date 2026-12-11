@@ -3,16 +3,16 @@ import { Card } from "@/components";
 import { Link } from "@/i18n/navigation";
 import {
   filterNotesByCategory,
-  getAllNoteMeta,
   getFeaturedNote,
+  getPublishedNoteMeta,
   isNoteCategory,
+  noteCategoryLabelKey as categoryLabelKey,
   type NoteCategory,
   type NoteMeta,
 } from "@/lib/notes";
+import { PERSON } from "@/lib/site";
 import styles from "./notes.module.css";
 
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/andres-santiago-acevedo-mancera";
 
 const FILTERS = [
   { key: "All" as const, messageKey: "all" as const, href: "/notes" },
@@ -38,21 +38,13 @@ type Props = {
   categoryParam?: string;
 };
 
-function categoryLabelKey(
-  category: NoteCategory,
-): "ai" | "architecture" | "career" {
-  if (category === "AI") return "ai";
-  if (category === "Architecture") return "architecture";
-  return "career";
-}
-
 export async function NotesListPage({ locale, categoryParam }: Props) {
   const t = await getTranslations("Notes");
   const tA11y = await getTranslations("A11y");
   const active: NoteCategory | "All" =
     categoryParam && isNoteCategory(categoryParam) ? categoryParam : "All";
 
-  const allNotes = await getAllNoteMeta(locale);
+  const allNotes = await getPublishedNoteMeta(locale);
   const notes = filterNotesByCategory(allNotes, active);
   const featured = getFeaturedNote(allNotes, active);
 
@@ -104,16 +96,21 @@ export async function NotesListPage({ locale, categoryParam }: Props) {
         </section>
       ) : null}
 
-      <section className={styles.listSection} aria-labelledby="all-notes-heading">
-        <div className={styles.inner}>
-          <h2 id="all-notes-heading" className={styles.listHeading}>
-            {t("allNotes")}
-          </h2>
-          {notes.map((note) => (
-            <NoteListItem key={note.slug} note={note} />
-          ))}
-        </div>
-      </section>
+      {notes.length > 0 ? (
+        <section
+          className={styles.listSection}
+          aria-labelledby="all-notes-heading"
+        >
+          <div className={styles.inner}>
+            <h2 id="all-notes-heading" className={styles.listHeading}>
+              {t("allNotes")}
+            </h2>
+            {notes.map((note) => (
+              <NoteListItem key={note.slug} note={note} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.comingSoon} aria-labelledby="coming-soon-heading">
         <div className={styles.inner}>
@@ -126,7 +123,7 @@ export async function NotesListPage({ locale, categoryParam }: Props) {
             </div>
             <a
               className="btn btn-outline"
-              href={LINKEDIN_URL}
+              href={PERSON.linkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
             >

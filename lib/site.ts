@@ -1,3 +1,7 @@
+import { profile, type ProfileLocale } from "@/docs/content/profile";
+
+export { localize, profile } from "@/docs/content/profile";
+
 /** Canonical site origin (no trailing slash). */
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -8,16 +12,9 @@ export function getSiteUrl(): string {
 }
 
 export const PERSON = {
-  shortName: "Santiago Acevedo",
-  fullName: "Andres Santiago Acevedo Mancera",
-  email: "santiago.acevedo.m24@gmail.com",
-  brand: "santiago.acevedo",
-  linkedInUrl:
-    "https://www.linkedin.com/in/andres-santiago-acevedo-mancera",
-  githubUrl: "https://github.com/SantiagoAA24",
-  portraitPath: "/portrait.png",
-  locality: "Bogotá",
-  country: "CO",
+  ...profile.person,
+  linkedInUrl: profile.links.linkedIn.url,
+  githubUrl: profile.links.github.url,
 } as const;
 
 export function personImageUrl(): string {
@@ -26,4 +23,8 @@ export function personImageUrl(): string {
 
 export function personEmailMailto(): string {
   return `mailto:${PERSON.email}`;
+}
+
+export function cvPath(locale: string): string {
+  return profile.cv[locale as ProfileLocale] ?? profile.cv.en;
 }

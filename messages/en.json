@@ -25,12 +25,10 @@
     "opensInNewTab": "(opens in a new tab)"
   },
   "Header": {
-    "brand": "santiago.acevedo",
     "cv": "CV ↓"
   },
   "Footer": {
-    "copyright": "© 2026 Andres Santiago Acevedo Mancera",
-    "location": "Bogotá, Colombia · UTC−5"
+    "copyright": "© 2026 {name}"
   },
   "Home": {
     "hero": {
@@ -41,26 +39,19 @@
       "lead": "React, TypeScript and FastAPI on the surface. RAG, OpenAI and computer vision underneath. A physicist by training, with a published paper in quantum machine learning.",
       "ctaCv": "Download CV (EN) ↓",
       "ctaContact": "Contact me →",
-      "portraitAlt": "Portrait of Santiago Acevedo",
+      "portraitAlt": "Portrait of {name}",
       "whoami": {
         "prompt": "$ whoami",
         "locationKey": "location",
-        "locationValue": "Bogotá, Colombia",
         "stackKey": "stack",
-        "stackValue": "React · TS · FastAPI",
         "aiKey": "ai",
-        "aiValue": "OpenAI · RAG · Pinecone",
         "researchKey": "research",
-        "researchValue": "arXiv:2502.04271",
         "statusKey": "status",
         "statusValue": "open to remote"
       },
       "stats": {
-        "shippingValue": "2022",
         "shippingCaption": "Shipping products since",
-        "countriesValue": "3",
         "countriesCaption": "Countries with clients · CO · US · MX",
-        "arxivValue": "1",
         "arxivCaption": "arXiv preprint in quantum ML"
       }
     },
@@ -68,49 +59,7 @@
       "label": "01 — Selected work",
       "title": "Three projects, built end to end.",
       "outcomePrefix": "Outcome:",
-      "outcomePlaceholder": "[add a measurable result]",
-      "caseStudy": "Read case study →",
-      "items": {
-        "intelisoft": {
-          "meta": "01 · Energy-sector engineering platform",
-          "title": "AI chatbot for enterprise data",
-          "body": "Designed and built end to end with the OpenAI API. It combines semantic search with structured queries to answer questions and generate reports automatically. Now deploying on Azure.",
-          "pipeline": {
-            "question": "Question",
-            "semantic": "Semantic search",
-            "structured": "Structured queries",
-            "llm": "LLM",
-            "answer": "Answer / report"
-          },
-          "chips": ["OpenAI API", "React", ".NET API", "Azure"]
-        },
-        "candelasoft": {
-          "meta": "02 · Candelasoft · Industrial automation",
-          "title": "Control interfaces for robots and vision models",
-          "body": "Web control interfaces for robotic arms and computer-vision models, packaged with Electron for Linux, macOS and Windows. REST plus real-time protocols, on a hexagonal FastAPI backend shared by the robotics, AI and dev teams.",
-          "pipeline": {
-            "robot": "Robot + camera",
-            "vision": "Vision model",
-            "fastapi": "FastAPI",
-            "realtime": "WebSockets · MQTT",
-            "ui": "Electron UI"
-          },
-          "chips": ["React", "FastAPI", "Electron", "MQTT"]
-        },
-        "akontrol": {
-          "meta": "03 · Freelance · Akontrol Diagnósticos",
-          "title": "A full product redesign, solo",
-          "body": "Figma UI, React frontend, FastAPI backend, database design and CI/CD with Docker on Railway and AWS, all delivered by one person.",
-          "pipeline": {
-            "figma": "Figma",
-            "react": "React",
-            "fastapi": "FastAPI",
-            "postgres": "PostgreSQL",
-            "docker": "Docker CI/CD"
-          },
-          "chips": ["React", "FastAPI", "PostgreSQL", "Docker", "AWS"]
-        }
-      }
+      "caseStudy": "Read case study →"
     },
     "aiDemo": {
       "label": "02 — AI demo",
@@ -136,61 +85,40 @@
         "config": "The demo is not configured on this server yet.",
         "upstream": "The assistant hit an upstream error. Try again in a moment.",
         "unknown": "Something went wrong. Try again."
-      }
+      },
+      "profileSource": "Profile"
     },
     "research": {
       "label": "03 — Research",
       "title": "From quantum states to production code.",
       "body": "I studied physics at Universidad Nacional de Colombia and spent two years in quantum computing research. It shows in how I work: first principles, measured results, and clear explanations.",
       "preprintLabel": "Preprint · arXiv · Feb 2025",
-      "preprintTitle": "Variational decision diagrams for quantum-inspired machine learning applications",
-      "preprintAuthors": "Santiago Acevedo-Mancera, Vladimir Vargas-Calderón, Herbert Vinck-Posada",
-      "preprintLink": "arxiv.org/abs/2502.04271 →",
-      "posterLabel": "Poster · ICE-9 · Tenerife · Nov 2024",
-      "posterTitle": "Variational Decision Diagrams Quantum States"
+      "preprintLink": "{url} →",
+      "posterLabel": "Poster · ICE-9 · Tenerife · Nov 2024"
     },
     "stack": {
       "label": "04 — Stack",
       "title": "What I reach for.",
       "frontend": {
-        "title": "Frontend",
-        "items": ["React", "TypeScript", "Figma", "HTML · CSS"]
+        "title": "Frontend"
       },
       "backend": {
-        "title": "Backend",
-        "items": ["FastAPI", "PostgreSQL", "Node.js", ".NET APIs (consuming)"]
+        "title": "Backend"
       },
       "ai": {
-        "title": "AI",
-        "items": ["OpenAI API", "RAG · Pinecone", "Azure OpenAI", "Computer vision"]
+        "title": "AI"
       },
       "infra": {
-        "title": "Infra",
-        "items": ["Docker · CI/CD", "AWS · Azure", "Railway", "GitHub"]
+        "title": "Infra"
       }
     },
     "notes": {
       "label": "05 — Notes",
-      "title": "Notes from the build.",
-      "items": {
-        "semantic": {
-          "meta": "Coming soon · AI",
-          "title": "Mixing semantic search and structured queries in one chatbot"
-        },
-        "hexagonal": {
-          "meta": "Coming soon · Architecture",
-          "title": "One hexagonal backend for robotics, AI and web teams"
-        },
-        "physics": {
-          "meta": "Coming soon · Career",
-          "title": "What a physics degree taught me about debugging"
-        }
-      }
+      "title": "Notes from the build."
     },
     "contact": {
       "label": "06 — Contact",
       "title": "Let's build something where AI is the product.",
-      "email": "santiago.acevedo.m24@gmail.com",
       "linkedin": "LinkedIn ↗",
       "github": "GitHub ↗",
       "cvEn": "CV · English ↓",
@@ -206,8 +134,7 @@
     "titleBefore": "Let's ",
     "titleAccent": "talk.",
     "lead": "Looking for a remote fullstack role where AI is part of the product — not a slide deck afterthought.",
-    "portraitAlt": "Portrait of Santiago Acevedo",
-    "fullName": "Andres Santiago Acevedo Mancera",
+    "portraitAlt": "Portrait of {name}",
     "role": "Fullstack engineer · React, FastAPI, AI",
     "lookingForLabel": "What I'm looking for",
     "lookingFor": {
@@ -223,10 +150,8 @@
       "languages": "Languages",
       "availability": "Availability"
     },
-    "email": "santiago.acevedo.m24@gmail.com",
-    "linkedin": "andres-santiago-acevedo-mancera ↗",
-    "github": "SantiagoAA24 ↗",
-    "location": "Bogotá, Colombia · UTC−5",
+    "linkedin": "{handle} ↗",
+    "github": "{handle} ↗",
     "languages": "Spanish (native) · English (B2+)",
     "availability": "[add your start date]",
     "cvEn": "CV · English ↓",
@@ -264,26 +189,19 @@
     "titleAccent": "production code.",
     "lead": "Before building products, I spent two years researching quantum machine learning at Universidad Nacional de Colombia. Here is what I published, and how that way of thinking shapes my engineering.",
     "stats": {
-      "preprintsValue": "1",
       "preprintsCaption": "ArXiv preprint",
-      "posterValue": "1",
       "posterCaption": "International poster · Tenerife",
-      "yearsValue": "2022—25",
       "yearsCaption": "Quantum computing research",
-      "degreeValue": "Physics",
-      "degreeCaption": "Universidad Nacional de Colombia"
+      "degreeValue": "Physics"
     },
     "publications": {
       "label": "01 — Publications",
       "title": "Paper and poster.",
       "paperLabel": "Preprint · arXiv · Submitted Feb 5, 2025",
-      "paperTitle": "Variational decision diagrams for quantum-inspired machine learning applications",
-      "paperAuthors": "Santiago Acevedo-Mancera, Vladimir Vargas-Calderón, Herbert Vinck-Posada",
       "paperSummary": "[A plain-language summary in two or three sentences, written for someone who is not a physicist: what problem the paper tackles and what you found.]",
       "arxivCta": "Read on arXiv →",
       "pdfCta": "PDF ↓",
       "posterLabel": "Poster · International conference",
-      "posterTitle": "Variational Decision Diagrams Quantum States",
       "posterBody": "ICE-9: Quantum Information in Spain. Puerto de la Cruz, Tenerife, November 11 to 15, 2024."
     },
     "areas": {
@@ -312,22 +230,18 @@
       "title": "Education and training.",
       "items": {
         "physics": {
-          "dates": "2020 — 2025",
           "title": "Physics",
           "place": "Universidad Nacional de Colombia"
         },
         "researcher": {
-          "dates": "2022 — 2025",
           "title": "Quantum computing researcher",
           "place": "Superconductivity and Nanotechnology group, Universidad Nacional de Colombia"
         },
         "ai": {
-          "dates": "2023 — 2024",
           "title": "Microdegree in Artificial Intelligence",
           "place": "Fusemachines"
         },
         "diploma": {
-          "dates": "2022",
           "title": "Diploma in programming, web applications",
           "place": "Ministerio de Tecnologías de la Información y las Comunicaciones and Universidad de Caldas"
         }
@@ -389,14 +303,13 @@
     "article": {
       "breadcrumbNotes": "← notes",
       "shareLinkedIn": "Share on LinkedIn ↗",
-      "authorName": "Santiago Acevedo",
-      "writtenBy": "Written by Santiago Acevedo",
+      "writtenBy": "Written by {name}",
       "authorBio": "Fullstack engineer building AI products. Open to remote roles.",
       "getInTouch": "Get in touch →",
       "nextNote": "Next note",
       "allNotes": "← All notes",
       "byline": "{date} · {minutes} min read",
-      "portraitAlt": "Portrait of Santiago Acevedo"
+      "portraitAlt": "Portrait of {name}"
     }
   },
   "Work": {

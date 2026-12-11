@@ -118,6 +118,20 @@ export async function getAllNoteMeta(locale: string): Promise<NoteMeta[]> {
   return notes;
 }
 
+export async function getPublishedNoteMeta(
+  locale: string,
+): Promise<NoteMeta[]> {
+  return (await getAllNoteMeta(locale)).filter((note) => !note.draft);
+}
+
+export function noteCategoryLabelKey(
+  category: NoteCategory,
+): "ai" | "architecture" | "career" {
+  if (category === "AI") return "ai";
+  if (category === "Architecture") return "architecture";
+  return "career";
+}
+
 export function filterNotesByCategory(
   notes: NoteMeta[],
   category: NoteCategory | "All",

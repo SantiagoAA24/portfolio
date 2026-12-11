@@ -12,20 +12,6 @@ export const WORK_SLUGS = [
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
-export type HomeWorkKey = "intelisoft" | "candelasoft" | "akontrol";
-
-export const homeKeyToSlug: Record<HomeWorkKey, WorkSlug> = {
-  intelisoft: "ai-chatbot",
-  candelasoft: "robotics-interfaces",
-  akontrol: "akontrol",
-};
-
-export const slugToHomeKey: Record<WorkSlug, HomeWorkKey> = {
-  "ai-chatbot": "intelisoft",
-  "robotics-interfaces": "candelasoft",
-  akontrol: "akontrol",
-};
-
 export type ArchitectureStep = {
   label: string;
   accent?: boolean;
@@ -62,6 +48,13 @@ export type CaseFrontmatter = {
     title: string;
   };
   contactHeadline: string;
+  home: {
+    meta: string;
+    summary: string;
+    chips: string[];
+    pipeline: ArchitectureNode[];
+    outcome: string;
+  };
 };
 
 export function isWorkSlug(value: string): value is WorkSlug {
@@ -103,4 +96,16 @@ export async function getCaseFrontmatter(
 ): Promise<CaseFrontmatter> {
   const { frontmatter } = await getCase(locale, slug);
   return frontmatter;
+}
+
+export async function getAllCaseFrontmatter(
+  locale: string,
+): Promise<{ slug: WorkSlug; frontmatter: CaseFrontmatter }[]> {
+  const cases = await Promise.all(
+    WORK_SLUGS.map(async (slug) => ({
+      slug,
+      frontmatter: await getCaseFrontmatter(locale, slug),
+    })),
+  );
+  return cases.sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 }

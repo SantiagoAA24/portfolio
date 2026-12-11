@@ -1,15 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components";
-import { PERSON } from "@/lib/site";
+import { cvPath, PERSON } from "@/lib/site";
 import styles from "./home.module.css";
-
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/andres-santiago-acevedo-mancera";
 
 export async function Contact() {
   const t = await getTranslations("Home.contact");
   const tA11y = await getTranslations("A11y");
-  const email = t("email");
 
   return (
     <section
@@ -22,13 +18,13 @@ export async function Contact() {
         <h2 id="contact-heading" className={styles.contactTitle}>
           {t("title")}
         </h2>
-        <a className={styles.contactEmail} href={`mailto:${email}`}>
-          {email}
+        <a className={styles.contactEmail} href={`mailto:${PERSON.email}`}>
+          {PERSON.email}
         </a>
         <div className={styles.contactActions}>
           <Button
             variant="outline"
-            href={LINKEDIN_URL}
+            href={PERSON.linkedInUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -44,10 +40,10 @@ export async function Contact() {
             {t("github")}
             <span className="sr-only"> {tA11y("opensInNewTab")}</span>
           </Button>
-          <Button variant="primary" href="/cv/en.pdf">
+          <Button variant="primary" href={cvPath("en")}>
             {t("cvEn")}
           </Button>
-          <Button variant="outline" href="/cv/es.pdf">
+          <Button variant="outline" href={cvPath("es")}>
             {t("cvEs")}
           </Button>
         </div>

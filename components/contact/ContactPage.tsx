@@ -1,20 +1,17 @@
 import { Button, Label } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { PERSON } from "@/lib/site";
+import { cvPath, PERSON, profile } from "@/lib/site";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ContactForm } from "./ContactForm";
 import styles from "./contact.module.css";
-
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/andres-santiago-acevedo-mancera";
 
 const LOOKING_FOR_KEYS = ["remote", "ai", "english"] as const;
 
 export async function ContactPage() {
   const t = await getTranslations("Contact");
   const tA11y = await getTranslations("A11y");
-  const email = t("email");
+  const email = PERSON.email;
 
   return (
     <main id="main-content" className={styles.page}>
@@ -43,15 +40,15 @@ export async function ContactPage() {
         <aside className={styles.aside}>
           <div className={styles.profile}>
             <Image
-              src="/portrait.png"
-              alt={t("portraitAlt")}
+              src={PERSON.portraitPath}
+              alt={t("portraitAlt", { name: PERSON.shortName })}
               width={96}
               height={96}
               className={styles.portrait}
               sizes="96px"
             />
             <div>
-              <div className={styles.fullName}>{t("fullName")}</div>
+              <div className={styles.fullName}>{PERSON.fullName}</div>
               <div className={styles.role}>{t("role")}</div>
             </div>
           </div>
@@ -83,11 +80,11 @@ export async function ContactPage() {
               <dd>
                 <a
                   className={styles.rowValue}
-                  href={LINKEDIN_URL}
+                  href={PERSON.linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("linkedin")}
+                  {t("linkedin", { handle: profile.links.linkedIn.handle })}
                   <span className="sr-only"> {tA11y("opensInNewTab")}</span>
                 </a>
               </dd>
@@ -101,7 +98,7 @@ export async function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("github")}
+                  {t("github", { handle: profile.links.github.handle })}
                   <span className="sr-only"> {tA11y("opensInNewTab")}</span>
                 </a>
               </dd>
@@ -109,7 +106,9 @@ export async function ContactPage() {
             <div className={styles.row}>
               <dt className={styles.rowLabel}>{t("rows.location")}</dt>
               <dd>
-                <span className={styles.rowValue}>{t("location")}</span>
+                <span className={styles.rowValue}>
+                  {PERSON.location} · {PERSON.timezone}
+                </span>
               </dd>
             </div>
             <div className={styles.row}>
@@ -127,10 +126,10 @@ export async function ContactPage() {
           </dl>
 
           <div className={styles.cvActions}>
-            <Button variant="primary" href="/cv/en.pdf" download>
+            <Button variant="primary" href={cvPath("en")} download>
               {t("cvEn")}
             </Button>
-            <Button variant="outline" href="/cv/es.pdf" download>
+            <Button variant="outline" href={cvPath("es")} download>
               {t("cvEs")}
             </Button>
           </div>

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
+import { cvPath, PERSON } from "@/lib/site";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SiteNav } from "./SiteNav";
 
@@ -13,14 +14,14 @@ export async function Header() {
       <div className="site-header__inner">
         <Link href="/" className="site-header__brand">
           <span className="site-header__mark" aria-hidden="true" />
-          {t("brand")}
+          {PERSON.brand}
         </Link>
         <SiteNav />
         <div className="site-header__actions">
           <LocaleSwitcher />
           <Button
             variant="outline"
-            href={`/cv/${locale}.pdf`}
+            href={cvPath(locale)}
             className="site-header__cv"
           >
             {t("cv")}

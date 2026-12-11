@@ -4,10 +4,9 @@ import type { ReactNode } from "react";
 import { Card } from "@/components";
 import { Link } from "@/i18n/navigation";
 import type { NoteFrontmatter } from "@/lib/notes";
+import { PERSON } from "@/lib/site";
 import styles from "./notes.module.css";
 
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/andres-santiago-acevedo-mancera";
 
 type Props = {
   frontmatter: NoteFrontmatter;
@@ -48,15 +47,15 @@ export async function NoteLayout({
           <p className={styles.articleSummary}>{frontmatter.summary}</p>
           <div className={styles.byline}>
             <Image
-              src="/portrait.png"
-              alt={t("portraitAlt")}
+              src={PERSON.portraitPath}
+              alt={t("portraitAlt", { name: PERSON.shortName })}
               width={44}
               height={44}
               className={styles.avatar}
               sizes="44px"
             />
             <div className={styles.bylineCopy}>
-              <div className={styles.bylineName}>{t("authorName")}</div>
+              <div className={styles.bylineName}>{PERSON.shortName}</div>
               <div className={styles.bylineMeta}>
                 {t("byline", {
                   date: frontmatter.date,
@@ -66,7 +65,7 @@ export async function NoteLayout({
             </div>
             <a
               className={styles.shareLink}
-              href={LINKEDIN_URL}
+              href={PERSON.linkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -83,15 +82,15 @@ export async function NoteLayout({
         <div className={styles.measure}>
           <Card className={styles.authorCard}>
             <Image
-              src="/portrait.png"
-              alt={t("portraitAlt")}
+              src={PERSON.portraitPath}
+              alt={t("portraitAlt", { name: PERSON.shortName })}
               width={72}
               height={72}
               className={styles.authorAvatar}
               sizes="72px"
             />
             <div className={styles.authorCopy}>
-              <div className={styles.authorName}>{t("writtenBy")}</div>
+              <div className={styles.authorName}>{t("writtenBy", { name: PERSON.shortName })}</div>
               <p className={styles.authorBio}>{t("authorBio")}</p>
             </div>
             <Link href="/contact" className="btn btn-primary">

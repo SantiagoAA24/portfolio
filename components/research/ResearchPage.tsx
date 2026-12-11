@@ -1,23 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { Button, Card, Label, Stat } from "@/components";
 import { Link } from "@/i18n/navigation";
+import { profile } from "@/lib/site";
 import styles from "./research.module.css";
 
-const ARXIV_ABS = "https://arxiv.org/abs/2502.04271";
-const ARXIV_PDF = "https://arxiv.org/pdf/2502.04271";
-
 const AREA_KEYS = ["qaoa", "nqfs", "vqdd"] as const;
-const BACKGROUND_KEYS = [
-  "physics",
-  "researcher",
-  "ai",
-  "diploma",
-] as const;
 const PRINCIPLE_KEYS = ["first", "measure", "explain"] as const;
 
 export async function ResearchPage() {
   const t = await getTranslations("Research");
   const tA11y = await getTranslations("A11y");
+  const { arxiv, paper, poster, university } = profile.research;
 
   return (
     <main id="main-content" className={styles.page}>
@@ -41,23 +34,23 @@ export async function ResearchPage() {
           <div className={styles.stats}>
             <Stat
               className={styles.statCell}
-              value={t("stats.preprintsValue")}
+              value={profile.stats.preprints}
               caption={t("stats.preprintsCaption")}
             />
             <Stat
               className={styles.statCell}
-              value={t("stats.posterValue")}
+              value={profile.stats.posters}
               caption={t("stats.posterCaption")}
             />
             <Stat
               className={styles.statCell}
-              value={t("stats.yearsValue")}
+              value={profile.stats.researchYears}
               caption={t("stats.yearsCaption")}
             />
             <Stat
               className={styles.statCell}
               value={t("stats.degreeValue")}
-              caption={t("stats.degreeCaption")}
+              caption={university}
             />
           </div>
         </div>
@@ -72,9 +65,9 @@ export async function ResearchPage() {
           <div className={styles.pubGrid}>
             <Card className={styles.paperCard}>
               <Label accent>{t("publications.paperLabel")}</Label>
-              <h3 className={styles.paperTitle}>{t("publications.paperTitle")}</h3>
+              <h3 className={styles.paperTitle}>{paper.title}</h3>
               <p className={styles.paperAuthors}>
-                {t("publications.paperAuthors")}
+                {paper.authors}
               </p>
               <p className={styles.paperSummary}>
                 {t("publications.paperSummary")}
@@ -82,7 +75,7 @@ export async function ResearchPage() {
               <div className={styles.paperActions}>
                 <Button
                   variant="primary"
-                  href={ARXIV_ABS}
+                  href={arxiv.absUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -91,7 +84,7 @@ export async function ResearchPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  href={ARXIV_PDF}
+                  href={arxiv.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -103,7 +96,7 @@ export async function ResearchPage() {
             <div className={styles.posterCard}>
               <p className={styles.posterLabel}>{t("publications.posterLabel")}</p>
               <h3 className={styles.posterTitle}>
-                {t("publications.posterTitle")}
+                {poster.title}
               </h3>
               <p className={styles.posterBody}>{t("publications.posterBody")}</p>
             </div>
@@ -143,10 +136,10 @@ export async function ResearchPage() {
             </h2>
           </div>
           <div className={styles.timeline}>
-            {BACKGROUND_KEYS.map((key) => (
+            {profile.education.map(({ key, dates }) => (
               <div key={key} className={styles.timelineRow}>
                 <span className={styles.timelineDates}>
-                  {t(`background.items.${key}.dates`)}
+                  {dates}
                 </span>
                 <div className={styles.timelineBody}>
                   <div className={styles.timelineTitle}>

@@ -2,10 +2,17 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { PDFParse } from "pdf-parse";
+import {
+  localize,
+  profile,
+  type EducationKey,
+  type StackColumn,
+} from "../../docs/content/profile";
 import type { CorpusDocument, CorpusLocale } from "./types";
 
 const LOCALES: CorpusLocale[] = ["en", "es"];
 const CONTENT_ROOT = path.join(process.cwd(), "docs/content");
+const PUBLIC_ROOT = path.join(process.cwd(), "public");
 
 async function listMdxFiles(dir: string): Promise<string[]> {
   try {
@@ -90,21 +97,17 @@ async function extractPdfText(filePath: string): Promise<string> {
 
 async function loadCvDocs(): Promise<CorpusDocument[]> {
   const docs: CorpusDocument[] = [];
-  const cvs: { locale: CorpusLocale; filename: string; title: string }[] = [
-    { locale: "en", filename: "cv-en.pdf", title: "CV (EN)" },
-    { locale: "es", filename: "cv-es.pdf", title: "CV (ES)" },
-  ];
 
-  for (const cv of cvs) {
-    const filePath = path.join(CONTENT_ROOT, cv.filename);
+  for (const locale of LOCALES) {
+    const filePath = path.join(PUBLIC_ROOT, profile.cv[locale]);
     try {
       const text = await extractPdfText(filePath);
       if (!text) continue;
       docs.push({
         source: "cv",
-        locale: cv.locale,
-        slug: cv.filename.replace(/\.pdf$/i, ""),
-        title: cv.title,
+        locale,
+        slug: `cv-${locale}`,
+        title: `CV (${locale.toUpperCase()})`,
         text,
       });
     } catch (error) {
@@ -116,11 +119,89 @@ async function loadCvDocs(): Promise<CorpusDocument[]> {
   return docs;
 }
 
+type Messages = {
+  Contact: {
+    role: string;
+    languages: string;
+    rows: Record<"email" | "location" | "languages" | "linkedin" | "github", string>;
+  };
+  Home: {
+    stack: { title: string } & Record<StackColumn, { title: string }>;
+    aiDemo: { profileSource: string };
+  };
+  Research: {
+    publications: { title: string; posterBody: string };
+    background: {
+      title: string;
+      items: Record<EducationKey, { title: string; place: string }>;
+    };
+  };
+};
+
+async function loadMessages(locale: CorpusLocale): Promise<Messages> {
+  const raw = await fs.readFile(
+    path.join(process.cwd(), "messages", `${locale}.json`),
+    "utf8",
+  );
+  return JSON.parse(raw) as Messages;
+}
+
+function profileText(locale: CorpusLocale, m: Messages): string {
+  const { person, links, research, stack, education } = profile;
+  const contact = m.Contact;
+  const res = m.Research;
+  const stackColumns = Object.keys(stack) as StackColumn[];
+
+  return [
+    `${person.fullName} (${person.shortName})`,
+    contact.role,
+    `${contact.rows.email}: ${person.email}`,
+    `${contact.rows.location}: ${person.location} · ${person.timezone}`,
+    `${contact.rows.languages}: ${contact.languages}`,
+    `${contact.rows.linkedin}: ${links.linkedIn.url}`,
+    `${contact.rows.github}: ${links.github.url}`,
+    "",
+    m.Home.stack.title,
+    ...stackColumns.map(
+      (col) =>
+        `- ${m.Home.stack[col].title}: ${stack[col]
+          .map((item) => localize(item, locale))
+          .join(", ")}`,
+    ),
+    "",
+    res.publications.title,
+    `- ${research.paper.title}. ${research.paper.authors}. arXiv:${research.arxiv.id} (${research.arxiv.absUrl})`,
+    `- ${research.poster.title}. ${res.publications.posterBody}`,
+    "",
+    res.background.title,
+    ...education.map(
+      ({ key, dates }) =>
+        `- ${dates}: ${res.background.items[key].title}, ${res.background.items[key].place}`,
+    ),
+  ].join("\n");
+}
+
+async function loadProfileDocs(): Promise<CorpusDocument[]> {
+  return Promise.all(
+    LOCALES.map(async (locale) => {
+      const m = await loadMessages(locale);
+      return {
+        source: "profile" as const,
+        locale,
+        slug: "profile",
+        title: m.Home.aiDemo.profileSource,
+        text: profileText(locale, m),
+      };
+    }),
+  );
+}
+
 export async function loadCorpus(): Promise<CorpusDocument[]> {
-  const [work, notes, cvs] = await Promise.all([
+  const [work, notes, cvs, profileDocs] = await Promise.all([
     loadWorkDocs(),
     loadNoteDocs(),
     loadCvDocs(),
+    loadProfileDocs(),
   ]);
-  return [...work, ...notes, ...cvs];
+  return [...work, ...notes, ...cvs, ...profileDocs];
 }
