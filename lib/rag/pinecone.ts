@@ -1,4 +1,4 @@
-import { Pinecone, type RecordMetadata } from "@pinecone-database/pinecone";
+import { Errors, Pinecone, type RecordMetadata } from "@pinecone-database/pinecone";
 import { requireEnv } from "./env";
 import type {
   ChunkRecord,
@@ -67,7 +67,13 @@ export async function upsertChunks(
 
 export async function deleteAllVectors(): Promise<void> {
   const index = getPineconeIndex();
-  await index.deleteAll();
+  try {
+    await index.deleteAll();
+  } catch (error) {
+    // Serverless indexes return 404 when the namespace is still empty.
+    if (error instanceof Errors.PineconeNotFoundError) return;
+    throw error;
+  }
 }
 
 export async function queryChunks(
