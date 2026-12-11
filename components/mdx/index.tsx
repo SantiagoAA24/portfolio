@@ -4,7 +4,6 @@ import { Callout } from "@/components/Callout";
 import { Chip } from "@/components/Chip";
 import { Label } from "@/components/Label";
 import { Pipeline } from "@/components/Pipeline";
-import { Stat } from "@/components/Stat";
 
 function H2(props: ComponentPropsWithoutRef<"h2">) {
   return <h2 className="h2-article" {...props} />;
@@ -55,18 +54,6 @@ function Section({
   );
 }
 
-function Decisions({ children }: { children: ReactNode }) {
-  return <div className="case-decisions">{children}</div>;
-}
-
-function Stats({ children }: { children: ReactNode }) {
-  return <div className="case-stats">{children}</div>;
-}
-
-function BuiltWith({ children }: { children: ReactNode }) {
-  return <div className="case-built-with">{children}</div>;
-}
-
 export const mdxComponents: MDXComponents = {
   h2: H2,
   h3: H3,
@@ -78,11 +65,7 @@ export const mdxComponents: MDXComponents = {
   li: ListItem,
   Callout,
   Pipeline,
-  Stat,
   Chip,
   Label,
   Section,
-  Decisions,
-  Stats,
-  BuiltWith,
 };

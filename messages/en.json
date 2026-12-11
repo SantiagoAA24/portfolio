@@ -49,8 +49,7 @@
     "work": {
       "label": "01 — Selected work",
       "title": "Three projects, built end to end.",
-      "outcomePrefix": "Outcome:",
-      "caseStudy": "Read case study →"
+      "allProjects": "All projects ({count}) →"
     },
     "aiDemo": {
       "label": "02 — AI demo",
@@ -246,23 +245,43 @@
   },
   "Work": {
     "breadcrumbWork": "← work",
-    "architecture": "Architecture · simplified",
     "onThisPage": "On this page",
-    "allWork": "← All work",
+    "allWork": "← All projects",
     "getInTouch": "Get in touch →",
     "cv": "CV · English ↓",
-    "builtWith": "Built with",
     "meta": {
       "role": "Role",
       "context": "Context",
       "stack": "Stack"
     },
     "toc": {
-      "context": "Context",
-      "problem": "The problem",
-      "built": "What I built",
-      "decisions": "Key decisions",
-      "outcome": "Outcome"
+      "problem": "Problem",
+      "solution": "Solution",
+      "architecture": "Architecture",
+      "stack": "Stack",
+      "result": "Result",
+      "links": "Links"
+    },
+    "card": {
+      "outcomePrefix": "Outcome:",
+      "caseStudy": "Read case study →",
+      "caseStudyAria": "Read case study: {title}"
+    },
+    "links": {
+      "demo": "Live demo ↗",
+      "github": "GitHub ↗",
+      "paper": "Paper · Physical Review A ↗",
+      "noPublicCode": "This is client software, so there is no public code or demo. This case study explains the work in text only, without screenshots of the product."
     }
+  },
+  "WorkIndex": {
+    "metaTitle": "Work",
+    "metaDescription": "Case studies: AI in production, industrial automation software, small-business apps and research tools.",
+    "breadcrumbHome": "← home",
+    "breadcrumbCurrent": " / work",
+    "label": "ALL PROJECTS",
+    "titleBefore": "Everything I have ",
+    "titleAccent": "built end to end.",
+    "lead": "Client work in production, independent apps that businesses use every day, and tools that grew out of my research."
   }
 }

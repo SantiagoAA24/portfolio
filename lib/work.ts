@@ -1,16 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import type { ReactNode } from "react";
 import { mdxComponents } from "@/components/mdx";
+import { caseBlocks } from "@/components/work/CaseBlocks";
+import { WORK_SLUGS, workLinks, type WorkLinks, type WorkSlug } from "@/docs/content/cv";
 
-export const WORK_SLUGS = [
-  "ai-chatbot",
-  "robotics-interfaces",
-  "akontrol",
-] as const;
-
-export type WorkSlug = (typeof WORK_SLUGS)[number];
+export { WORK_SLUGS, type WorkLinks, type WorkSlug };
 
 export type ArchitectureStep = {
   label: string;
@@ -27,6 +24,9 @@ export type CaseFrontmatter = {
   lead: string;
   category: string;
   order: number;
+  featured: boolean;
+  /** Client work has no public code or screenshots. */
+  clientWork: boolean;
   role: string;
   context: string;
   metaThird: {
@@ -34,7 +34,6 @@ export type CaseFrontmatter = {
     value: string;
     accent?: boolean;
   };
-  stackSummary: string[];
   builtWith: string[];
   architecture: {
     caption: string;
@@ -48,13 +47,18 @@ export type CaseFrontmatter = {
     title: string;
   };
   contactHeadline: string;
-  home: {
-    meta: string;
-    summary: string;
-    chips: string[];
+  card: {
+    context: string;
+    result: string;
+    tags: string[];
     pipeline: ArchitectureNode[];
-    outcome: string;
   };
+};
+
+export type CaseSummary = {
+  slug: WorkSlug;
+  frontmatter: CaseFrontmatter;
+  links: WorkLinks;
 };
 
 export function isWorkSlug(value: string): value is WorkSlug {
@@ -63,6 +67,10 @@ export function isWorkSlug(value: string): value is WorkSlug {
 
 export function getWorkSlugs(): readonly WorkSlug[] {
   return WORK_SLUGS;
+}
+
+export function getWorkLinks(slug: WorkSlug): WorkLinks {
+  return workLinks[slug];
 }
 
 function contentPath(locale: string, slug: WorkSlug): string {
@@ -74,17 +82,27 @@ function contentPath(locale: string, slug: WorkSlug): string {
   );
 }
 
+async function readCase(
+  locale: string,
+  slug: WorkSlug,
+): Promise<{ frontmatter: CaseFrontmatter; body: string }> {
+  const source = await fs.readFile(contentPath(locale, slug), "utf8");
+  const { data, content } = matter(source);
+  return { frontmatter: data as CaseFrontmatter, body: content };
+}
+
 export async function getCase(
   locale: string,
   slug: WorkSlug,
 ): Promise<{ frontmatter: CaseFrontmatter; content: ReactNode }> {
-  const filePath = contentPath(locale, slug);
-  const source = await fs.readFile(filePath, "utf8");
+  const { frontmatter, body } = await readCase(locale, slug);
 
-  const { content, frontmatter } = await compileMDX<CaseFrontmatter>({
-    source,
-    components: mdxComponents,
-    options: { parseFrontmatter: true },
+  const { content } = await compileMDX({
+    source: body,
+    components: {
+      ...mdxComponents,
+      ...caseBlocks({ frontmatter, links: getWorkLinks(slug) }),
+    },
   });
 
   return { content, frontmatter };
@@ -94,18 +112,22 @@ export async function getCaseFrontmatter(
   locale: string,
   slug: WorkSlug,
 ): Promise<CaseFrontmatter> {
-  const { frontmatter } = await getCase(locale, slug);
+  const { frontmatter } = await readCase(locale, slug);
   return frontmatter;
 }
 
-export async function getAllCaseFrontmatter(
-  locale: string,
-): Promise<{ slug: WorkSlug; frontmatter: CaseFrontmatter }[]> {
+export async function getAllCases(locale: string): Promise<CaseSummary[]> {
   const cases = await Promise.all(
     WORK_SLUGS.map(async (slug) => ({
       slug,
       frontmatter: await getCaseFrontmatter(locale, slug),
+      links: getWorkLinks(slug),
     })),
   );
   return cases.sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+}
+
+export async function getFeaturedCases(locale: string): Promise<CaseSummary[]> {
+  const cases = await getAllCases(locale);
+  return cases.filter((item) => item.frontmatter.featured);
 }

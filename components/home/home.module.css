@@ -196,89 +196,30 @@
 
 /* —— Work —— */
 
-.workList {
+.workAll {
   padding-bottom: var(--space-10);
 }
 
-.workItem {
-  border-top: 1px solid var(--line);
-  padding-block: var(--space-10);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--space-10);
-  align-items: start;
-}
-
-.workItemLast {
-  border-bottom: 1px solid var(--line);
-}
-
-.workText {
-  min-width: 0;
-}
-
-.workTitle {
-  margin-top: var(--space-3);
-}
-
-.workBody {
-  margin-top: 14px;
-  color: var(--text-muted);
-}
-
-.workVisual {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-/* Compact pipeline to match mockup step padding 8×12 / 12px type */
-.workPipeline :global(.pipeline) {
-  gap: 10px;
-}
-
-.workPipeline :global(.step) {
-  padding: var(--space-2) var(--space-3);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.workPipeline :global(.pipeline-arrow) {
-  font-size: 12px;
-}
-
-.workChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.workOutcome {
-  color: var(--text-muted);
-}
-
-.workLink {
+.workAllLink {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-0);
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 20px;
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
 }
 
-.workLink:hover {
-  opacity: 0.85;
+.workAllLink:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.workLink:focus-visible {
+.workAllLink:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-.pipelinePlus {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
 }
 
 /* —— AI demo —— */
@@ -722,10 +663,6 @@
 
 @media (max-width: 900px) {
   .heroTop {
-    grid-template-columns: 1fr;
-  }
-
-  .workItem {
     grid-template-columns: 1fr;
   }
 

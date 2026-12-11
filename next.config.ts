@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|es)/work/akontrol",
+        destination: "/:locale/work/small-business-apps",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

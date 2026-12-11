@@ -1,34 +1,32 @@
 ---
-title: "Control interfaces for robots and vision models"
-titleAccent: "robots and vision models"
-lead: "Fullstack systems that connect robotic arms and computer-vision models to web control interfaces, packaged as cross-platform desktop apps."
+title: "Control software for robotic arms"
+titleAccent: "robotic arms"
+lead: "React and Electron control interfaces that let factory operators configure and run robotic arms guided by computer-vision models, on a hybrid FastAPI backend built for several teams at once."
 category: "CASE STUDY · INDUSTRIAL AUTOMATION"
 order: 2
+featured: true
+clientWork: true
 role: "Fullstack developer"
 context: "Candelasoft · Industrial automation"
 metaThird:
   label: "PERIOD"
   value: "Aug 2025 — Jun 2026"
-stackSummary:
-  - "React"
-  - "FastAPI"
-  - "Electron"
-  - "MQTT"
 builtWith:
   - "React"
-  - "FastAPI"
   - "Electron"
-  - "WebSockets"
+  - "FastAPI"
+  - "Hexagonal architecture"
   - "MQTT"
-  - "Figma"
+  - "WebSockets"
+  - "Storybook"
 architecture:
-  caption: "Commands and data travel over REST; live robot and vision data stream in real time. The same interface runs on Linux, macOS and Windows."
+  caption: "Operators work in a React interface packaged with Electron for Linux, macOS and Windows. It talks to FastAPI microservices over REST, WebSockets and MQTT; each service is a hexagonal ports-and-adapters service, so AI models can be swapped per service."
   rows:
     -
       - label: "Robotic arm + camera"
       - label: "Computer-vision model"
         accent: true
-      - label: "FastAPI · hexagonal"
+      - label: "FastAPI · hexagonal services"
       - parallel:
           - label: "REST"
             accent: true
@@ -37,17 +35,18 @@ architecture:
       - label: "React UI · Electron"
 next:
   kind: "case"
-  slug: "akontrol"
+  slug: "small-business-apps"
   label: "NEXT CASE · 03"
-  title: "A full product redesign, solo"
+  title: "Small-business apps in production"
 contactHeadline: "Need robots and AI to meet a clean interface?"
-home:
-  meta: "02 · Candelasoft · Industrial automation"
-  summary: "Web control interfaces for robotic arms and computer-vision models, packaged with Electron for Linux, macOS and Windows. REST plus real-time protocols, on a hexagonal FastAPI backend shared by the robotics, AI and dev teams."
-  chips:
+card:
+  context: "Candelasoft · Industrial automation"
+  result: "Component library and standards used across 4 concurrent projects; an architecture that let several teams work in parallel."
+  tags:
     - "React"
-    - "FastAPI"
     - "Electron"
+    - "FastAPI"
+    - "Hexagonal"
     - "MQTT"
   pipeline:
     - label: "Robot + camera"
@@ -57,86 +56,58 @@ home:
     - label: "WebSockets · MQTT"
       accent: true
     - label: "Electron UI"
-  outcome: "[add a measurable result]"
 ---
 
-<Section id="context" number="01">
+<Section id="problem" number="01">
 
-## Context
+## Problem
 
-At Candelasoft I built fullstack systems for industrial automation, connecting robotic arms and computer-vision models to web control interfaces. I worked in a SCRUM team that spanned robotics, AI and development. [Add what the machines did and who used the interfaces.]
-
-</Section>
-
-<Section id="problem" number="02">
-
-## The problem
-
-[Two or three sentences: what operators needed to control and see, and why three teams needed a shared structure.]
+Candelasoft builds industrial automation software for a German manufacturing client. Factory operators needed interfaces to configure and run robotic arms guided by computer-vision models, and the mechatronics, AI and software teams had to build those systems together across 4 concurrent projects.
 
 </Section>
 
-<Section id="built" number="03">
+<Section id="solution" number="02">
 
-## What I built
+## Solution
 
-1. Web control interfaces integrating robotic arms and computer-vision models
-2. Cross-platform desktop apps with Electron for Linux, macOS and Windows
-3. Frontends for two projects rebuilt from Figma designs
-4. Connections to backend services over REST and real-time protocols (WebSockets, MQTT)
-5. A redesigned database schema that scales across projects, and FastAPI REST APIs on a hybrid modular and hexagonal architecture
-6. Support for an internal tool that uses OCR and web scraping to process documents automatically
-
-</Section>
-
-<Section id="decisions" number="04">
-
-## Key decisions
-
-<Decisions>
-<Callout>
-
-### A hybrid modular and hexagonal backend
-
-[Explain how it gave the robotics, AI and dev teams clear boundaries, and what it cost.]
-
-</Callout>
-<Callout>
-
-### REST and real-time protocols together
-
-[Explain what goes over REST, what streams over WebSockets or MQTT, and why.]
-
-</Callout>
-<Callout>
-
-### Electron for the desktop
-
-[Explain why a desktop app made sense here, and the main trade-off.]
-
-</Callout>
-</Decisions>
+1. Control interfaces in React + Electron (Linux, macOS, Windows) for configuring and running robotic arms guided by computer-vision models
+2. A Storybook component library and frontend project standards shared across projects
+3. Two frontends rebuilt from Figma designs over REST, WebSockets and MQTT
+4. A database schema redesigned from the business model
+5. A hybrid backend architecture in FastAPI: microservices, each built as a hexagonal ports-and-adapters service
 
 </Section>
 
-<Section id="outcome" number="05">
+<Section id="architecture" number="03">
 
-## Outcome
+## Architecture
 
-<Stats>
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-</Stats>
+<Architecture />
 
-<Label className="case-built-with-label">Built with</Label>
-<BuiltWith>
-  <Chip>React</Chip>
-  <Chip>FastAPI</Chip>
-  <Chip>Electron</Chip>
-  <Chip>WebSockets</Chip>
-  <Chip>MQTT</Chip>
-  <Chip>Figma</Chip>
-</BuiltWith>
+</Section>
+
+<Section id="stack" number="04">
+
+## Stack
+
+<StackChips />
+
+</Section>
+
+<Section id="result" number="05">
+
+## Result
+
+1. The component library and frontend standards were used across 4 concurrent projects
+2. The hybrid architecture let several teams work in parallel without conflicts and swap AI models per service
+3. The redesigned database schema became the base for all subsequent projects
+
+</Section>
+
+<Section id="links" number="06">
+
+## Links
+
+<CaseLinks />
 
 </Section>

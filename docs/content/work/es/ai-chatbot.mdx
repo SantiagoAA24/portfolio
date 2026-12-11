@@ -1,27 +1,24 @@
 ---
-title: "Asistente de IA para datos empresariales"
-titleAccent: "datos empresariales"
+title: "Asistente de IA para una plataforma empresarial"
+titleAccent: "plataforma empresarial"
 lead: "Un asistente LLM con tool-calling y RAG que responde preguntas en lenguaje natural sobre contratos y procesos, diseñado y construido de punta a punta y hoy en producción."
 category: "CASO DE ESTUDIO · IA"
 order: 1
+featured: true
+clientWork: true
 role: "Diseñado y construido de punta a punta"
 context: "PRISMA · contratista de CENIT (Grupo Ecopetrol)"
 metaThird:
   label: "ESTADO"
   value: "En producción"
   accent: true
-stackSummary:
-  - "OpenAI API"
-  - "React"
-  - "TypeScript"
-  - ".NET Web API"
-  - "RAG"
 builtWith:
+  - ".NET Web API"
   - "OpenAI API"
+  - "Tool calling"
+  - "RAG"
   - "React"
   - "TypeScript"
-  - ".NET Web API"
-  - "RAG"
 architecture:
   caption: "Las llamadas a herramientas consultan los endpoints existentes de la API de la plataforma dentro de los permisos de cada usuario; el RAG recupera contexto de documentos no estructurados. El modelo combina ambos para responder en lenguaje natural, o con un gráfico o un exporte a Excel."
   rows:
@@ -38,16 +35,17 @@ next:
   kind: "case"
   slug: "robotics-interfaces"
   label: "SIGUIENTE CASO · 02"
-  title: "Interfaces de control para robots y modelos de visión"
+  title: "Software de control para brazos robóticos"
 contactHeadline: "¿Quieres algo así en tu producto?"
-home:
-  meta: "01 · PRISMA · Plataforma del Grupo Ecopetrol"
-  summary: "Diseñado y construido de punta a punta: una Web API dedicada en .NET orquesta el LLM, las llamadas a herramientas sobre las APIs de la plataforma y el RAG, para que los usuarios hagan preguntas en lenguaje natural en lugar de navegar pantallas y filtros complejos. Hoy en producción."
-  chips:
-    - "OpenAI API"
-    - "React"
+card:
+  context: "Grupo Ecopetrol · PRISMA"
+  result: "En producción; los usuarios hacen preguntas en lenguaje natural en lugar de navegar pantallas complejas, y obtienen gráficos y exportes a Excel."
+  tags:
     - ".NET Web API"
+    - "OpenAI"
+    - "Tool calling"
     - "RAG"
+    - "React"
   pipeline:
     - label: "Pregunta"
     - parallel:
@@ -57,85 +55,60 @@ home:
           accent: true
     - label: "LLM"
     - label: "Respuesta / gráfico"
-  outcome: "[añadir un resultado medible]"
 ---
 
-<Section id="context" number="01">
+<Section id="problem" number="01">
 
-## Contexto
+## Problema
 
-Construí el frontend en React/TypeScript de PRISMA, una plataforma multirrol para un contratista de CENIT (Grupo Ecopetrol) que gestiona contratos, órdenes de servicio, gestión del cambio (MOC) y consultas técnicas. Integra 5 APIs REST en .NET detrás de una sola interfaz, y codiseñé su modelo de datos entidad-relación. Después vino el asistente: [explica cómo surgió la idea y quién la pidió].
+PRISMA es una plataforma multirrol para un contratista de CENIT (Grupo Ecopetrol) que gestiona contratos, órdenes de servicio, gestión del cambio (MOC) y consultas técnicas, integrando 5 APIs REST en .NET detrás de una sola interfaz.
 
-</Section>
-
-<Section id="problem" number="02">
-
-## El problema
-
-Responder preguntas sobre contratos y procesos obligaba a navegar pantallas y filtros complejos, y algunas preguntas que cruzan procesos no las cubría ninguna pantalla por sí sola. [Añade quién necesitaba esas respuestas y con qué frecuencia.]
+Responder preguntas sobre contratos y procesos obligaba a navegar pantallas y filtros complejos, y algunas preguntas que cruzan procesos no las cubría ninguna pantalla por sí sola.
 
 </Section>
 
-<Section id="built" number="03">
+<Section id="solution" number="02">
 
-## Qué construí
+## Solución
 
 1. Una Web API dedicada en .NET que orquesta el LLM (OpenAI, agnóstico al modelo), las llamadas a herramientas y el RAG
-2. Tool-calling sobre los endpoints existentes de la API de la plataforma, dentro de los permisos de cada usuario, para que el asistente combine varios endpoints y responda preguntas que cruzan procesos
+2. Tool-calling sobre los endpoints existentes de la API de la plataforma, dentro de los permisos de cada usuario, para que el asistente pueda combinar varios endpoints y responder preguntas que cruzan procesos
 3. Guía consciente del contexto: el asistente acompaña a los usuarios paso a paso según dónde están en la aplicación
 4. Respuestas analíticas: preguntas convertidas en gráficos y exportes a Excel
 5. Un pipeline de RAG sobre documentos no estructurados (embeddings + base de datos vectorial) para preguntas y respuestas semánticas y para agrupar documentos por tema
-6. Hoy en producción en la plataforma
 
 </Section>
 
-<Section id="decisions" number="04">
+<Section id="architecture" number="03">
 
-## Decisiones clave
+## Arquitectura
 
-<Decisions>
-<Callout>
-
-### Por qué tool-calling y RAG juntos
-
-[Explica el trade-off: qué hace bien cada enfoque y dónde falla por sí solo.]
-
-</Callout>
-<Callout>
-
-### Cómo las respuestas se mantienen ancladas
-
-[Describe cómo redujiste respuestas inventadas: permisos de usuario, fuentes, límites de lo que el modelo puede afirmar.]
-
-</Callout>
-<Callout>
-
-### Qué haría distinto
-
-[Una lección honesta. Muestra criterio.]
-
-</Callout>
-</Decisions>
+<Architecture />
 
 </Section>
 
-<Section id="outcome" number="05">
+<Section id="stack" number="04">
+
+## Stack
+
+<StackChips />
+
+</Section>
+
+<Section id="result" number="05">
 
 ## Resultado
 
-<Stats>
-  <Stat value="[00]" caption="[añadir un resultado medible]" />
-  <Stat value="[00]" caption="[añadir un resultado medible]" />
-  <Stat value="[00]" caption="[añadir un resultado medible]" />
-</Stats>
+1. En producción en la plataforma
+2. Los usuarios hacen preguntas en lenguaje natural en lugar de navegar pantallas y filtros complejos
+3. Las preguntas se convierten en gráficos y exportes a Excel
 
-<Label className="case-built-with-label">Hecho con</Label>
-<BuiltWith>
-  <Chip>OpenAI API</Chip>
-  <Chip>React</Chip>
-  <Chip>TypeScript</Chip>
-  <Chip>.NET Web API</Chip>
-  <Chip>RAG</Chip>
-</BuiltWith>
+</Section>
+
+<Section id="links" number="06">
+
+## Enlaces
+
+<CaseLinks />
 
 </Section>

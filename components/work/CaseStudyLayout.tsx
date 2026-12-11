@@ -1,21 +1,18 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { Button, Label, Pipeline } from "@/components";
+import { Button, Label } from "@/components";
 import { Link } from "@/i18n/navigation";
 import { cvPath } from "@/lib/site";
-import type {
-  ArchitectureNode,
-  CaseFrontmatter,
-  WorkSlug,
-} from "@/lib/work";
+import type { CaseFrontmatter, WorkSlug } from "@/lib/work";
 import styles from "./case-study.module.css";
 
 const TOC_IDS = [
-  "context",
   "problem",
-  "built",
-  "decisions",
-  "outcome",
+  "solution",
+  "architecture",
+  "stack",
+  "result",
+  "links",
 ] as const;
 
 type Props = {
@@ -24,47 +21,12 @@ type Props = {
   children: ReactNode;
 };
 
-function isParallel(
-  node: ArchitectureNode,
-): node is { parallel: { label: string; accent?: boolean }[] } {
-  return "parallel" in node;
-}
-
-function ArchitectureFlow({ nodes }: { nodes: ArchitectureNode[] }) {
-  return (
-    <Pipeline>
-      {nodes.map((node, index) => {
-        const key = isParallel(node)
-          ? node.parallel.map((s) => s.label).join("+")
-          : node.label;
-
-        return (
-          <span key={key} className={styles.archNode}>
-            {index > 0 ? <Pipeline.Arrow /> : null}
-            {isParallel(node) ? (
-              <span className={styles.pipelineStack}>
-                {node.parallel.map((step) => (
-                  <Pipeline.Step key={step.label} accent={step.accent}>
-                    {step.label}
-                  </Pipeline.Step>
-                ))}
-              </span>
-            ) : (
-              <Pipeline.Step accent={node.accent}>{node.label}</Pipeline.Step>
-            )}
-          </span>
-        );
-      })}
-    </Pipeline>
-  );
-}
-
 function titleParts(title: string, accent: string): {
   before: string;
   accent: string;
   after: string;
 } {
-  const index = title.indexOf(accent);
+  const index = accent ? title.indexOf(accent) : -1;
   if (index === -1) {
     return { before: title, accent: "", after: "" };
   }
@@ -80,7 +42,7 @@ export async function CaseStudyLayout({ slug, frontmatter, children }: Props) {
   const locale = await getLocale();
   const order = String(frontmatter.order).padStart(2, "0");
   const parts = titleParts(frontmatter.title, frontmatter.titleAccent);
-  const stackText = frontmatter.stackSummary.join(" · ");
+  const stackText = frontmatter.builtWith.join(" · ");
 
   const nextHref =
     frontmatter.next.kind === "case" && frontmatter.next.slug
@@ -93,7 +55,7 @@ export async function CaseStudyLayout({ slug, frontmatter, children }: Props) {
       <header className={styles.header}>
         <div className={styles.inner}>
           <p className={styles.breadcrumb}>
-            <Link href="/#work" className={styles.breadcrumbLink}>
+            <Link href="/work" className={styles.breadcrumbLink}>
               {t("breadcrumbWork")}
             </Link>
             {` / ${order} · ${slug}`}
@@ -139,27 +101,6 @@ export async function CaseStudyLayout({ slug, frontmatter, children }: Props) {
         </div>
       </header>
 
-      <section className={styles.architectureWrap} aria-labelledby="architecture-heading">
-        <div className={styles.inner}>
-          <div className={styles.architecture}>
-            <h2 id="architecture-heading" className={`label ${styles.architectureLabel}`}>
-              {t("architecture")}
-            </h2>
-            <div className={styles.architectureRows}>
-              {frontmatter.architecture.rows.map((row, rowIndex) => (
-                <ArchitectureFlow
-                  key={`arch-row-${rowIndex}`}
-                  nodes={row}
-                />
-              ))}
-            </div>
-            <p className={styles.architectureCaption}>
-              {frontmatter.architecture.caption}
-            </p>
-          </div>
-        </div>
-      </section>
-
       <div className={`${styles.inner} ${styles.article}`}>
         <aside className={styles.toc}>
           <Label className={styles.tocLabel}>{t("onThisPage")}</Label>
@@ -189,7 +130,7 @@ export async function CaseStudyLayout({ slug, frontmatter, children }: Props) {
               </span>
             </Link>
           </div>
-          <Link href="/#work" className="btn btn-outline">
+          <Link href="/work" className="btn btn-outline">
             {t("allWork")}
           </Link>
         </div>

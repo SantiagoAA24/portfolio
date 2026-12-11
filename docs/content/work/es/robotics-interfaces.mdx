@@ -1,34 +1,32 @@
 ---
-title: "Interfaces de control para robots y modelos de visión"
-titleAccent: "robots y modelos de visión"
-lead: "Sistemas fullstack que conectan brazos robóticos y modelos de visión por computadora a interfaces web de control, empaquetadas como apps de escritorio multiplataforma."
+title: "Software de control para brazos robóticos"
+titleAccent: "brazos robóticos"
+lead: "Interfaces de control en React y Electron que permiten a los operarios de fábrica configurar y operar brazos robóticos guiados por modelos de visión por computadora, sobre un backend híbrido en FastAPI pensado para varios equipos a la vez."
 category: "CASO DE ESTUDIO · AUTOMATIZACIÓN INDUSTRIAL"
 order: 2
+featured: true
+clientWork: true
 role: "Desarrollador fullstack"
 context: "Candelasoft · Automatización industrial"
 metaThird:
   label: "PERIODO"
   value: "Ago 2025 — jun 2026"
-stackSummary:
-  - "React"
-  - "FastAPI"
-  - "Electron"
-  - "MQTT"
 builtWith:
   - "React"
-  - "FastAPI"
   - "Electron"
-  - "WebSockets"
+  - "FastAPI"
+  - "Arquitectura hexagonal"
   - "MQTT"
-  - "Figma"
+  - "WebSockets"
+  - "Storybook"
 architecture:
-  caption: "Los comandos y datos viajan por REST; los datos en vivo del robot y la visión fluyen en tiempo real. La misma interfaz corre en Linux, macOS y Windows."
+  caption: "Los operarios trabajan en una interfaz React empaquetada con Electron para Linux, macOS y Windows. Se comunica con microservicios FastAPI por REST, WebSockets y MQTT; cada servicio es hexagonal (puertos y adaptadores), así que los modelos de IA se pueden cambiar por servicio."
   rows:
     -
       - label: "Brazo robótico + cámara"
       - label: "Modelo de visión"
         accent: true
-      - label: "FastAPI · hexagonal"
+      - label: "FastAPI · servicios hexagonales"
       - parallel:
           - label: "REST"
             accent: true
@@ -37,17 +35,18 @@ architecture:
       - label: "UI React · Electron"
 next:
   kind: "case"
-  slug: "akontrol"
+  slug: "small-business-apps"
   label: "SIGUIENTE CASO · 03"
-  title: "Rediseño completo de producto, en solitario"
+  title: "Apps para pequeños negocios en producción"
 contactHeadline: "¿Necesitas que robots e IA encuentren una interfaz limpia?"
-home:
-  meta: "02 · Candelasoft · Automatización industrial"
-  summary: "Interfaces web de control para brazos robóticos y modelos de visión por computadora, empaquetadas con Electron para Linux, macOS y Windows. REST más protocolos en tiempo real, sobre un backend FastAPI hexagonal compartido por los equipos de robótica, IA y desarrollo."
-  chips:
+card:
+  context: "Candelasoft · Automatización industrial"
+  result: "Librería de componentes y estándares usados en 4 proyectos simultáneos; una arquitectura que permitió a varios equipos trabajar en paralelo."
+  tags:
     - "React"
-    - "FastAPI"
     - "Electron"
+    - "FastAPI"
+    - "Hexagonal"
     - "MQTT"
   pipeline:
     - label: "Robot + cámara"
@@ -57,86 +56,58 @@ home:
     - label: "WebSockets · MQTT"
       accent: true
     - label: "UI Electron"
-  outcome: "[añadir un resultado medible]"
 ---
 
-<Section id="context" number="01">
+<Section id="problem" number="01">
 
-## Contexto
+## Problema
 
-En Candelasoft construí sistemas fullstack para automatización industrial, conectando brazos robóticos y modelos de visión por computadora a interfaces web de control. Trabajé en un equipo SCRUM que abarcaba robótica, IA y desarrollo. [Añade qué hacían las máquinas y quién usaba las interfaces.]
-
-</Section>
-
-<Section id="problem" number="02">
-
-## El problema
-
-[Dos o tres oraciones: qué necesitaban controlar y ver los operadores, y por qué tres equipos necesitaban una estructura compartida.]
+Candelasoft desarrolla software de automatización industrial para un cliente manufacturero alemán. Los operarios de fábrica necesitaban interfaces para configurar y operar brazos robóticos guiados por modelos de visión por computadora, y los equipos de mecatrónica, IA y software tenían que construir esos sistemas juntos en 4 proyectos simultáneos.
 
 </Section>
 
-<Section id="built" number="03">
+<Section id="solution" number="02">
 
-## Qué construí
+## Solución
 
-1. Interfaces web de control que integran brazos robóticos y modelos de visión por computadora
-2. Apps de escritorio multiplataforma con Electron para Linux, macOS y Windows
-3. Frontends de dos proyectos reconstruidos a partir de diseños en Figma
-4. Conexiones a servicios backend por REST y protocolos en tiempo real (WebSockets, MQTT)
-5. Un esquema de base de datos rediseñado que escala entre proyectos, y APIs REST FastAPI sobre una arquitectura híbrida modular y hexagonal
-6. Soporte a una herramienta interna que usa OCR y web scraping para procesar documentos automáticamente
-
-</Section>
-
-<Section id="decisions" number="04">
-
-## Decisiones clave
-
-<Decisions>
-<Callout>
-
-### Un backend híbrido modular y hexagonal
-
-[Explica cómo dio límites claros a los equipos de robótica, IA y desarrollo, y qué costó.]
-
-</Callout>
-<Callout>
-
-### REST y protocolos en tiempo real juntos
-
-[Explica qué va por REST, qué fluye por WebSockets o MQTT, y por qué.]
-
-</Callout>
-<Callout>
-
-### Electron para escritorio
-
-[Explica por qué tenía sentido una app de escritorio aquí, y el trade-off principal.]
-
-</Callout>
-</Decisions>
+1. Interfaces de control en React + Electron (Linux, macOS, Windows) para configurar y operar brazos robóticos guiados por modelos de visión por computadora
+2. Una librería de componentes en Storybook y estándares de proyecto frontend compartidos entre proyectos
+3. Dos frontends reconstruidos a partir de diseños en Figma sobre REST, WebSockets y MQTT
+4. Un esquema de base de datos rediseñado a partir del modelo de negocio
+5. Una arquitectura de backend híbrida en FastAPI: microservicios, cada uno construido como un servicio hexagonal de puertos y adaptadores
 
 </Section>
 
-<Section id="outcome" number="05">
+<Section id="architecture" number="03">
+
+## Arquitectura
+
+<Architecture />
+
+</Section>
+
+<Section id="stack" number="04">
+
+## Stack
+
+<StackChips />
+
+</Section>
+
+<Section id="result" number="05">
 
 ## Resultado
 
-<Stats>
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-</Stats>
+1. La librería de componentes y los estándares frontend se usaron en 4 proyectos simultáneos
+2. La arquitectura híbrida permitió a varios equipos trabajar en paralelo sin conflictos y cambiar modelos de IA por servicio
+3. El esquema de base de datos rediseñado se convirtió en la base de todos los proyectos posteriores
 
-<Label className="case-built-with-label">Hecho con</Label>
-<BuiltWith>
-  <Chip>React</Chip>
-  <Chip>FastAPI</Chip>
-  <Chip>Electron</Chip>
-  <Chip>WebSockets</Chip>
-  <Chip>MQTT</Chip>
-  <Chip>Figma</Chip>
-</BuiltWith>
+</Section>
+
+<Section id="links" number="06">
+
+## Enlaces
+
+<CaseLinks />
 
 </Section>

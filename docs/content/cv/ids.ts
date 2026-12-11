@@ -14,6 +14,15 @@ export const PROJECT_IDS = [
 ] as const;
 export type ProjectId = (typeof PROJECT_IDS)[number];
 
+export const WORK_SLUGS = [
+  "ai-chatbot",
+  "robotics-interfaces",
+  "small-business-apps",
+  "quantum-papers",
+  "interactive-vqdds",
+] as const;
+export type WorkSlug = (typeof WORK_SLUGS)[number];
+
 export const RESEARCH_AREA_IDS = ["vdd", "qaoaVqe", "nqfs"] as const;
 export type ResearchAreaId = (typeof RESEARCH_AREA_IDS)[number];
 

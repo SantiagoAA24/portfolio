@@ -49,8 +49,7 @@
     "work": {
       "label": "01 — Trabajo seleccionado",
       "title": "Tres proyectos, de punta a punta.",
-      "outcomePrefix": "Resultado:",
-      "caseStudy": "Leer caso de estudio →"
+      "allProjects": "Todos los proyectos ({count}) →"
     },
     "aiDemo": {
       "label": "02 — Demo de IA",
@@ -246,23 +245,43 @@
   },
   "Work": {
     "breadcrumbWork": "← trabajo",
-    "architecture": "Arquitectura · simplificada",
     "onThisPage": "En esta página",
-    "allWork": "← Todo el trabajo",
+    "allWork": "← Todos los proyectos",
     "getInTouch": "Escríbeme →",
     "cv": "CV · Español ↓",
-    "builtWith": "Hecho con",
     "meta": {
       "role": "Rol",
       "context": "Contexto",
       "stack": "Stack"
     },
     "toc": {
-      "context": "Contexto",
-      "problem": "El problema",
-      "built": "Qué construí",
-      "decisions": "Decisiones clave",
-      "outcome": "Resultado"
+      "problem": "Problema",
+      "solution": "Solución",
+      "architecture": "Arquitectura",
+      "stack": "Stack",
+      "result": "Resultado",
+      "links": "Enlaces"
+    },
+    "card": {
+      "outcomePrefix": "Resultado:",
+      "caseStudy": "Leer caso de estudio →",
+      "caseStudyAria": "Leer caso de estudio: {title}"
+    },
+    "links": {
+      "demo": "Demo en vivo ↗",
+      "github": "GitHub ↗",
+      "paper": "Artículo · Physical Review A ↗",
+      "noPublicCode": "Es software de un cliente, así que no hay código ni demo públicos. Este caso de estudio explica el trabajo solo en texto, sin capturas del producto."
     }
+  },
+  "WorkIndex": {
+    "metaTitle": "Trabajo",
+    "metaDescription": "Casos de estudio: IA en producción, software de automatización industrial, apps para pequeños negocios y herramientas de investigación.",
+    "breadcrumbHome": "← inicio",
+    "breadcrumbCurrent": " / trabajo",
+    "label": "TODOS LOS PROYECTOS",
+    "titleBefore": "Todo lo que he construido ",
+    "titleAccent": "de punta a punta.",
+    "lead": "Trabajo para clientes en producción, apps independientes que los negocios usan cada día y herramientas que nacieron de mi investigación."
   }
 }

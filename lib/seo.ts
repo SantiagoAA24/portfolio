@@ -9,6 +9,7 @@ export type SeoPathname =
   | "/notes"
   | "/research"
   | "/styleguide"
+  | "/work"
   | `/work/${string}`
   | `/notes/${string}`;
 

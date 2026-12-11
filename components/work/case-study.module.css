@@ -101,46 +101,6 @@
   color: var(--accent);
 }
 
-.architectureWrap {
-  margin-top: var(--space-14);
-}
-
-.architecture {
-  padding: var(--space-10);
-  background: var(--surface-sunken);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-0);
-}
-
-.architectureLabel {
-  margin-bottom: var(--space-8);
-}
-
-.architectureRows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.archNode {
-  display: contents;
-}
-
-.pipelineStack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.architectureCaption {
-  margin-top: var(--space-8);
-  max-width: 680px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--text-muted);
-}
-
 .article {
   margin-top: 0;
   padding-block: var(--space-18) var(--space-6);
@@ -245,61 +205,6 @@
   line-height: 20px;
   color: var(--accent);
   content: counter(built, decimal-leading-zero);
-}
-
-.prose :global(.case-decisions) {
-  margin-top: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.prose :global(.case-decisions .callout-body .h4),
-.prose :global(.case-decisions .callout-body h3) {
-  margin: 0;
-  color: var(--text);
-}
-
-.prose :global(.case-decisions .callout-body .case-prose-p),
-.prose :global(.case-decisions .callout-body p) {
-  margin-top: 10px;
-  color: var(--text-muted);
-  font-size: 16px;
-  line-height: 25px;
-}
-
-.prose :global(.case-stats) {
-  margin-top: var(--space-5);
-  display: flex;
-  flex-wrap: wrap;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.prose :global(.case-stats > *) {
-  flex: 1 1 200px;
-  padding: var(--space-6) var(--space-5);
-  border-left: 1px solid var(--line);
-}
-
-.prose :global(.case-stats > *:first-child) {
-  padding-left: 0;
-  border-left: none;
-}
-
-.prose :global(.case-stats > *:last-child) {
-  padding-right: 0;
-}
-
-.prose :global(.case-built-with-label) {
-  margin-top: var(--space-8);
-}
-
-.prose :global(.case-built-with) {
-  margin-top: var(--space-3);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .prose :global(.case-freelance) {

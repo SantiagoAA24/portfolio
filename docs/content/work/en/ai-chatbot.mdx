@@ -1,27 +1,24 @@
 ---
-title: "AI assistant for enterprise data"
-titleAccent: "enterprise data"
+title: "AI assistant for an enterprise platform"
+titleAccent: "enterprise platform"
 lead: "An LLM assistant with tool-calling and RAG that answers plain-language questions about contracts and processes, designed and built end to end and now in production."
 category: "CASE STUDY · AI"
 order: 1
+featured: true
+clientWork: true
 role: "Designed and built end to end"
 context: "PRISMA · CENIT (Ecopetrol Group) contractor"
 metaThird:
   label: "STATUS"
   value: "In production"
   accent: true
-stackSummary:
-  - "OpenAI API"
-  - "React"
-  - "TypeScript"
-  - ".NET Web API"
-  - "RAG"
 builtWith:
+  - ".NET Web API"
   - "OpenAI API"
+  - "Tool calling"
+  - "RAG"
   - "React"
   - "TypeScript"
-  - ".NET Web API"
-  - "RAG"
 architecture:
   caption: "Tool calls reach the platform's existing API endpoints within each user's permissions; RAG retrieves context from unstructured documents. The model combines both to answer in plain language, or as a chart or an Excel export."
   rows:
@@ -38,16 +35,17 @@ next:
   kind: "case"
   slug: "robotics-interfaces"
   label: "NEXT CASE · 02"
-  title: "Control interfaces for robots and vision models"
+  title: "Control software for robotic arms"
 contactHeadline: "Want something like this in your product?"
-home:
-  meta: "01 · PRISMA · Ecopetrol Group platform"
-  summary: "Designed and built end to end: a dedicated .NET Web API orchestrates the LLM, tool calls over the platform's APIs and RAG, so users ask plain-language questions instead of navigating complex screens and filters. Now in production."
-  chips:
-    - "OpenAI API"
-    - "React"
+card:
+  context: "Ecopetrol Group · PRISMA"
+  result: "In production; users ask plain-language questions instead of navigating complex screens, and get charts and Excel exports."
+  tags:
     - ".NET Web API"
+    - "OpenAI"
+    - "Tool calling"
     - "RAG"
+    - "React"
   pipeline:
     - label: "Question"
     - parallel:
@@ -57,85 +55,60 @@ home:
           accent: true
     - label: "LLM"
     - label: "Answer / chart"
-  outcome: "[add a measurable result]"
 ---
 
-<Section id="context" number="01">
+<Section id="problem" number="01">
 
-## Context
+## Problem
 
-I built the React/TypeScript frontend of PRISMA, a multi-role platform for a CENIT (Ecopetrol Group) contractor that runs contracts, service orders, management of change (MOC) and technical queries. It integrates 5 .NET REST APIs behind a single interface, and I co-designed its entity-relationship data model. The assistant came next: [explain how the idea came up and who asked for it].
+PRISMA is a multi-role platform for a CENIT (Ecopetrol Group) contractor that runs contracts, service orders, management of change (MOC) and technical queries, integrating 5 .NET REST APIs behind a single interface.
 
-</Section>
-
-<Section id="problem" number="02">
-
-## The problem
-
-Answering questions about contracts and processes meant navigating complex screens and filters, and some cross-process questions were not covered by any single screen. [Add who needed these answers and how often.]
+Answering questions about contracts and processes meant navigating complex screens and filters, and some cross-process questions were not covered by any single screen.
 
 </Section>
 
-<Section id="built" number="03">
+<Section id="solution" number="02">
 
-## What I built
+## Solution
 
 1. A dedicated .NET Web API that orchestrates the LLM (OpenAI, model-agnostic), tool calls and RAG
 2. Tool-calling over the platform's existing API endpoints, within each user's permissions, so the assistant can combine several endpoints to answer cross-process questions
 3. Context-aware guidance: the assistant guides users step by step based on where they are in the app
 4. Analytical answers: questions turned into charts and Excel exports
 5. A RAG pipeline over unstructured documents (embeddings + vector database) for semantic Q&A and for grouping documents by topic
-6. Now in production on the platform
 
 </Section>
 
-<Section id="decisions" number="04">
+<Section id="architecture" number="03">
 
-## Key decisions
+## Architecture
 
-<Decisions>
-<Callout>
-
-### Why tool-calling and RAG together
-
-[Explain the trade-off: what each approach does well and where it fails on its own.]
-
-</Callout>
-<Callout>
-
-### How the answers stay grounded
-
-[Describe how you reduced made-up answers: user permissions, sources, limits on what the model can claim.]
-
-</Callout>
-<Callout>
-
-### What I would do differently
-
-[One honest lesson learned. It shows judgment.]
-
-</Callout>
-</Decisions>
+<Architecture />
 
 </Section>
 
-<Section id="outcome" number="05">
+<Section id="stack" number="04">
 
-## Outcome
+## Stack
 
-<Stats>
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-  <Stat value="[00]" caption="[add a measurable result]" />
-</Stats>
+<StackChips />
 
-<Label className="case-built-with-label">Built with</Label>
-<BuiltWith>
-  <Chip>OpenAI API</Chip>
-  <Chip>React</Chip>
-  <Chip>TypeScript</Chip>
-  <Chip>.NET Web API</Chip>
-  <Chip>RAG</Chip>
-</BuiltWith>
+</Section>
+
+<Section id="result" number="05">
+
+## Result
+
+1. In production on the platform
+2. Users ask plain-language questions instead of navigating complex screens and filters
+3. Questions become charts and Excel exports
+
+</Section>
+
+<Section id="links" number="06">
+
+## Links
+
+<CaseLinks />
 
 </Section>

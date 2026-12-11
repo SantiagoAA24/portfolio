@@ -1,4 +1,10 @@
-import type { EducationId, EmployerId, RoleId, TalkId } from "./ids";
+import type {
+  EducationId,
+  EmployerId,
+  RoleId,
+  TalkId,
+  WorkSlug,
+} from "./ids";
 import type { Period } from "./types";
 
 export const periods: Record<
@@ -45,5 +51,16 @@ export const publication = {
     pdfUrl: `https://arxiv.org/pdf/${ARXIV_ID}`,
   },
 } as const;
+
+export type WorkLinks = { demo?: string; github?: string; paper?: string };
+
+/** Public links per case study. Client work (ai-chatbot, robotics-interfaces) has no public code. */
+export const workLinks: Record<WorkSlug, WorkLinks> = {
+  "ai-chatbot": {},
+  "robotics-interfaces": {},
+  "small-business-apps": {},
+  "quantum-papers": {},
+  "interactive-vqdds": { paper: publication.url },
+};
 
 export const publicationCitation = `${publication.authors}. "${publication.title}." ${publication.journal} ${publication.volume}, ${publication.article} (${publication.year}). ${publication.url}`;

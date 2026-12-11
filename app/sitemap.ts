@@ -6,7 +6,13 @@ import { getSiteUrl } from "@/lib/site";
 import { getWorkSlugs } from "@/lib/work";
 import type { MetadataRoute } from "next";
 
-const STATIC_PATHS: SeoPathname[] = ["/", "/contact", "/notes", "/research"];
+const STATIC_PATHS: SeoPathname[] = [
+  "/",
+  "/work",
+  "/contact",
+  "/notes",
+  "/research",
+];
 
 function absoluteUrl(pathname: string): string {
   return `${getSiteUrl()}${pathname}`;
