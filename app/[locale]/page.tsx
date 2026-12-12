@@ -8,6 +8,12 @@ import {
   Stack,
 } from "@/components/home";
 import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
+import { hasPublishedNotes } from "@/lib/notes";
+import {
+  sectionNumber,
+  visibleSections,
+  type SectionKey,
+} from "@/lib/sections";
 import { buildMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
@@ -40,16 +46,19 @@ async function HomeContent({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const sections = visibleSections({ notes: await hasPublishedNotes(locale) });
+  const n = (key: SectionKey) => sectionNumber(sections, key);
+
   return (
     <main id="main-content">
       <PersonJsonLd locale={locale} />
       <Hero />
-      <FeaturedWork />
-      <AiDemo />
-      <Research />
-      <Stack />
-      <RecentNotes />
-      <Contact />
+      <FeaturedWork number={n("work")} />
+      <AiDemo number={n("aiDemo")} />
+      <Research number={n("research")} />
+      <Stack number={n("stack")} />
+      <RecentNotes number={n("notes")} />
+      <Contact number={n("contact")} />
     </main>
   );
 }

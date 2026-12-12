@@ -6,12 +6,12 @@
   },
   "Nav": {
     "ariaLabel": "Primary",
-    "work": "01 work",
-    "aiDemo": "02 ai-demo",
-    "research": "03 research",
-    "stack": "04 stack",
-    "notes": "05 notes",
-    "contact": "06 contact"
+    "work": "{n} work",
+    "aiDemo": "{n} ai-demo",
+    "research": "{n} research",
+    "stack": "{n} stack",
+    "notes": "{n} notes",
+    "contact": "{n} contact"
   },
   "LocaleSwitch": {
     "ariaLabel": "Language",
@@ -47,12 +47,12 @@
       }
     },
     "work": {
-      "label": "01 — Selected work",
+      "label": "{n} — Selected work",
       "title": "Three projects, built end to end.",
       "allProjects": "All projects ({count}) →"
     },
     "aiDemo": {
-      "label": "02 — AI demo",
+      "label": "{n} — AI demo",
       "title": "Ask my portfolio.",
       "body": "A small RAG assistant over my CV, projects and notes, built with OpenAI and Pinecone. Try a question and see which sources it cites.",
       "terminalTitle": "portfolio-rag",
@@ -88,20 +88,20 @@
       }
     },
     "research": {
-      "label": "03 — Research",
+      "label": "{n} — Research",
       "title": "From quantum states to production code.",
       "publicationLink": "{url} →"
     },
     "stack": {
-      "label": "04 — Stack",
+      "label": "{n} — Stack",
       "title": "What I reach for."
     },
     "notes": {
-      "label": "05 — Notes",
+      "label": "{n} — Notes",
       "title": "Notes from the build."
     },
     "contact": {
-      "label": "06 — Contact",
+      "label": "{n} — Contact",
       "title": "Let's build something where AI is the product.",
       "linkedin": "LinkedIn ↗",
       "github": "GitHub ↗",

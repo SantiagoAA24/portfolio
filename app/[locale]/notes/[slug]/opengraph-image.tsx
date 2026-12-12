@@ -24,6 +24,9 @@ export default async function Image({ params }: Props) {
 
   try {
     const frontmatter = await getNoteFrontmatter(safeLocale, slug);
+    if (!frontmatter.published) {
+      return createOgImage({ title: PERSON.shortName });
+    }
     return createOgImage({
       title: frontmatter.title,
       subtitle: frontmatter.summary,

@@ -5,7 +5,7 @@ import { getFeaturedCases, getWorkSlugs } from "@/lib/work";
 import cardStyles from "@/components/work/work-card.module.css";
 import styles from "./home.module.css";
 
-export async function FeaturedWork() {
+export async function FeaturedWork({ number }: { number: string }) {
   const t = await getTranslations("Home.work");
   const locale = await getLocale();
   const cases = await getFeaturedCases(locale);
@@ -13,7 +13,7 @@ export async function FeaturedWork() {
   return (
     <section id="work" aria-labelledby="work-heading">
       <div className={`${styles.inner} ${styles.sectionPadTightBottom}`}>
-        <p className={styles.sectionLabel}>{t("label")}</p>
+        <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
         <h2 id="work-heading" className={`h2 ${styles.sectionTitle}`}>
           {t("title")}
         </h2>

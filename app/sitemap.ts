@@ -1,6 +1,6 @@
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { getAllNoteMeta } from "@/lib/notes";
+import { getPublishedNoteMeta } from "@/lib/notes";
 import type { SeoPathname } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 import { getWorkSlugs } from "@/lib/work";
@@ -10,7 +10,6 @@ const STATIC_PATHS: SeoPathname[] = [
   "/",
   "/work",
   "/contact",
-  "/notes",
   "/research",
 ];
 
@@ -53,9 +52,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push(entry(locale, `/work/${slug}`));
     }
 
-    const notes = await getAllNoteMeta(locale);
+    const notes = await getPublishedNoteMeta(locale);
+    if (notes.length > 0) {
+      entries.push(entry(locale, "/notes"));
+    }
     for (const note of notes) {
-      if (note.draft) continue;
       const lastModified = note.date ? new Date(note.date) : undefined;
       entries.push(
         entry(

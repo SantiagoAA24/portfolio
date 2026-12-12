@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { formatYearMonth, getCv } from "@/lib/site";
 import styles from "./home.module.css";
 
-export async function Research() {
+export async function Research({ number }: { number: string }) {
   const t = await getTranslations("Home.research");
   const tResearch = await getTranslations("Research.publications");
   const tA11y = await getTranslations("A11y");
@@ -18,7 +18,7 @@ export async function Research() {
         className={`${styles.inner} ${styles.sectionPad} ${styles.researchInner}`}
       >
         <div className={styles.researchCopy}>
-          <p className={styles.sectionLabel}>{t("label")}</p>
+          <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
           <h2 id="research-heading" className={`h2 ${styles.sectionTitle}`}>
             <Link href="/research" className={styles.sectionTitleLink}>
               {t("title")}

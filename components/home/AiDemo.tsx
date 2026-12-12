@@ -3,7 +3,7 @@ import { getChatMaxInputChars } from "@/lib/rag/env";
 import { getTranslations } from "next-intl/server";
 import styles from "./home.module.css";
 
-export async function AiDemo() {
+export async function AiDemo({ number }: { number: string }) {
   const t = await getTranslations("Home.aiDemo");
   const maxInputChars = getChatMaxInputChars();
 
@@ -17,7 +17,7 @@ export async function AiDemo() {
         className={`${styles.inner} ${styles.sectionPad} ${styles.aiDemoInner}`}
       >
         <div className={styles.aiDemoCopy}>
-          <p className={styles.sectionLabel}>{t("label")}</p>
+          <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
           <h2 id="ai-demo-heading" className={`h2 ${styles.sectionTitle}`}>
             {t("title")}
           </h2>

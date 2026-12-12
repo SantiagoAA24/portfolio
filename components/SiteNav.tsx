@@ -3,8 +3,14 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { sectionNumber, type SectionKey } from "@/lib/sections";
 
-const items = [
+const items: {
+  key: SectionKey;
+  href: string;
+  hash: string;
+  page?: string;
+}[] = [
   { key: "work" as const, href: "/#work", hash: "work" },
   { key: "aiDemo" as const, href: "/#ai-demo", hash: "ai-demo" },
   {
@@ -23,7 +29,7 @@ const items = [
   },
 ];
 
-export function SiteNav() {
+export function SiteNav({ sections }: { sections: SectionKey[] }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const [hash, setHash] = useState("");
@@ -39,9 +45,8 @@ export function SiteNav() {
 
   return (
     <nav className="site-nav" aria-label={t("ariaLabel")}>
-      {items.map((item) => {
+      {items.filter((item) => sections.includes(item.key)).map((item) => {
         const pageActive =
-          "page" in item &&
           item.page !== undefined &&
           (pathname === item.page || pathname.startsWith(`${item.page}/`));
         const hashActive = isHome && hash === item.hash;
@@ -56,7 +61,7 @@ export function SiteNav() {
             }
             aria-current={active ? "page" : undefined}
           >
-            {t(item.key)}
+            {t(item.key, { n: sectionNumber(sections, item.key) })}
           </Link>
         );
       })}

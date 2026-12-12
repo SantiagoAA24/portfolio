@@ -3,7 +3,7 @@ import { SKILL_GROUP_IDS } from "@/docs/content/cv";
 import { getCv } from "@/lib/site";
 import styles from "./home.module.css";
 
-export async function Stack() {
+export async function Stack({ number }: { number: string }) {
   const t = await getTranslations("Home.stack");
   const locale = await getLocale();
   const { skills } = getCv(locale);
@@ -15,7 +15,7 @@ export async function Stack() {
       aria-labelledby="stack-heading"
     >
       <div className={`${styles.inner} ${styles.sectionPad}`}>
-        <p className={styles.sectionLabel}>{t("label")}</p>
+        <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
         <h2 id="stack-heading" className={`h2 ${styles.sectionTitle}`}>
           {t("title")}
         </h2>

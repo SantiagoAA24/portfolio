@@ -72,7 +72,7 @@ async function loadNoteDocs(): Promise<CorpusDocument[]> {
     for (const file of files) {
       const raw = await fs.readFile(file, "utf8");
       const { data, content } = matter(raw);
-      if (data.draft === true) continue;
+      if (data.published !== true) continue;
 
       const slug = path.basename(file, ".mdx");
       const title =

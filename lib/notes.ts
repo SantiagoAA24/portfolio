@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { compileMDX } from "next-mdx-remote/rsc";
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import { noteMdxComponents } from "@/components/mdx/notes";
 
 export const NOTE_SLUGS = [
@@ -23,7 +23,7 @@ export type NoteFrontmatter = {
   date: string;
   featured: boolean;
   nextSlug: NoteSlug | null;
-  draft: boolean;
+  published: boolean;
 };
 
 export type NoteMeta = NoteFrontmatter & {
@@ -118,10 +118,13 @@ export async function getAllNoteMeta(locale: string): Promise<NoteMeta[]> {
   return notes;
 }
 
-export async function getPublishedNoteMeta(
-  locale: string,
-): Promise<NoteMeta[]> {
-  return (await getAllNoteMeta(locale)).filter((note) => !note.draft);
+export const getPublishedNoteMeta = cache(
+  async (locale: string): Promise<NoteMeta[]> =>
+    (await getAllNoteMeta(locale)).filter((note) => note.published === true),
+);
+
+export async function hasPublishedNotes(locale: string): Promise<boolean> {
+  return (await getPublishedNoteMeta(locale)).length > 0;
 }
 
 export function noteCategoryLabelKey(

@@ -5,7 +5,7 @@ import styles from "./home.module.css";
 
 const MAX_NOTES = 3;
 
-export async function RecentNotes() {
+export async function RecentNotes({ number }: { number: string }) {
   const locale = await getLocale();
   const notes = (await getPublishedNoteMeta(locale)).slice(0, MAX_NOTES);
   if (notes.length === 0) return null;
@@ -20,7 +20,7 @@ export async function RecentNotes() {
       aria-labelledby="notes-heading"
     >
       <div className={`${styles.inner} ${styles.sectionPad}`}>
-        <p className={styles.sectionLabel}>{t("label")}</p>
+        <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
         <h2 id="notes-heading" className={`h2 ${styles.sectionTitle}`}>
           {t("title")}
         </h2>

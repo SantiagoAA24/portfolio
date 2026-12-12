@@ -1,5 +1,6 @@
 import { NotesListPage } from "@/components/notes/NotesListPage";
 import { routing } from "@/i18n/routing";
+import { hasPublishedNotes } from "@/lib/notes";
 import { buildMetadata } from "@/lib/seo";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
+  if (!hasLocale(routing.locales, locale) || !(await hasPublishedNotes(locale))) {
     return {};
   }
 
@@ -46,6 +47,10 @@ async function NotesContent({ params, searchParams }: Props) {
   }
 
   setRequestLocale(locale);
+
+  if (!(await hasPublishedNotes(locale))) {
+    notFound();
+  }
 
   const resolved = await searchParams;
   const raw = resolved.category;

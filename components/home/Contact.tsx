@@ -3,7 +3,7 @@ import { Button } from "@/components";
 import { cvPath, PERSON } from "@/lib/site";
 import styles from "./home.module.css";
 
-export async function Contact() {
+export async function Contact({ number }: { number: string }) {
   const t = await getTranslations("Home.contact");
   const tA11y = await getTranslations("A11y");
 
@@ -14,7 +14,7 @@ export async function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className={`${styles.inner} ${styles.contactPad}`}>
-        <p className={styles.sectionLabel}>{t("label")}</p>
+        <p className={styles.sectionLabel}>{t("label", { n: number })}</p>
         <h2 id="contact-heading" className={styles.contactTitle}>
           {t("title")}
         </h2>

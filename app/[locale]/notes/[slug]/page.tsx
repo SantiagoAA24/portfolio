@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   try {
     const frontmatter = await getNoteFrontmatter(locale, slug);
+    if (!frontmatter.published) {
+      return {};
+    }
     return buildMetadata({
       locale,
       pathname: `/notes/${slug}`,
       title: frontmatter.title,
       description: frontmatter.summary,
-      robots: frontmatter.draft
-        ? { index: false, follow: false }
-        : undefined,
     });
   } catch {
     return {};
@@ -66,11 +66,15 @@ export default async function NoteSlugPage({ params }: Props) {
     notFound();
   }
 
+  if (!frontmatter.published) {
+    notFound();
+  }
+
   let nextTitle: string | undefined;
   if (frontmatter.nextSlug) {
     try {
       const next = await getNoteFrontmatter(locale, frontmatter.nextSlug);
-      nextTitle = next.title;
+      nextTitle = next.published ? next.title : undefined;
     } catch {
       nextTitle = undefined;
     }

@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Card } from "@/components";
+import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
 import { contactSchema } from "@/lib/contact/schema";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";

@@ -1,6 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
+import { hasPublishedNotes } from "@/lib/notes";
+import { visibleSections } from "@/lib/sections";
 import { cvPath, PERSON } from "@/lib/site";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SiteNav } from "./SiteNav";
@@ -8,6 +10,7 @@ import { SiteNav } from "./SiteNav";
 export async function Header() {
   const t = await getTranslations("Header");
   const locale = await getLocale();
+  const sections = visibleSections({ notes: await hasPublishedNotes(locale) });
 
   return (
     <header className="site-header">
@@ -16,7 +19,7 @@ export async function Header() {
           <span className="site-header__mark" aria-hidden="true" />
           {PERSON.brand}
         </Link>
-        <SiteNav />
+        <SiteNav sections={sections} />
         <div className="site-header__actions">
           <LocaleSwitcher />
           <Button
