@@ -1,6 +1,6 @@
 # Portfolio
 
-Next.js (App Router) + TypeScript, next-intl (`/en`, `/es`) y contenido MDX en `docs/content`.
+Next.js (App Router) + TypeScript, next-intl (inglés en `/`, español en `/es`) y contenido MDX en `docs/content`.
 
 ## Desarrollo local
 
@@ -45,7 +45,7 @@ La ingesta del corpus en Pinecone (`npm run ingest`) se ejecuta en local con `.e
 | Textos traducibles de la interfaz y del perfil | `messages/en.json`, `messages/es.json` |
 | Casos de estudio (página del caso y tarjeta de la home, bloque `home` del frontmatter) | `docs/content/work/<locale>/<slug>.mdx` |
 | Notas (solo se muestran las que tienen `draft: false`) | `docs/content/notes/<locale>/<slug>.mdx` |
-| CV descargable, también usado por el RAG | `public/cv/en.pdf`, `public/cv/es.pdf` |
+| CV descargable, también usado por el RAG | `public/cv/Santiago-Acevedo-CV-EN.pdf`, `public/cv/Santiago-Acevedo-CV-ES.pdf` |
 
 Tras cambiar el CV, los casos, las notas o el perfil, vuelve a ejecutar `npm run ingest` para reindexar el chat.
 

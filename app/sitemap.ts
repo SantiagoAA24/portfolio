@@ -22,6 +22,9 @@ function languageAlternates(pathname: SeoPathname): Record<string, string> {
   for (const locale of routing.locales) {
     languages[locale] = absoluteUrl(getPathname({ locale, href: pathname }));
   }
+  languages["x-default"] = absoluteUrl(
+    getPathname({ locale: routing.defaultLocale, href: pathname }),
+  );
   return languages;
 }
 

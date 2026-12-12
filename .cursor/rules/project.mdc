@@ -2,7 +2,7 @@
 description: Reglas del portafolio de Santiago
 alwaysApply: true
 ---
-- Stack: Next.js (App Router) + TypeScript estricto, CSS plano con variables (sin Tailwind), MDX para casos y notas, next-intl para /en y /es.
+- Stack: Next.js (App Router) + TypeScript estricto, CSS plano con variables (sin Tailwind), MDX para casos y notas, next-intl (inglés en `/`, español en `/es`).
 - Toda la información visual sale de styles/tokens.css. NUNCA escribas colores, tamaños de fuente, espacios ni radios a mano: usa var(--...).
 - Estilos de componentes en styles/components.css o CSS Modules que usen solo variables.
 - Estética: fondo oscuro, esquinas cuadradas (radius 0), bordes de 1px, acento pastel azul (--accent). Tipografías con next/font: Space Grotesk, Inter, JetBrains Mono.

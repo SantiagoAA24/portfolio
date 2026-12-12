@@ -29,7 +29,7 @@ export const profile = {
   },
   /** Paths under public/. The RAG ingest reads the same files. */
   cv: {
-    en: "/cv/en.pdf",
-    es: "/cv/es.pdf",
+    en: "/cv/Santiago-Acevedo-CV-EN.pdf",
+    es: "/cv/Santiago-Acevedo-CV-ES.pdf",
   },
 } as const;

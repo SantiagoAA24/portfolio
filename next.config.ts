@@ -26,8 +26,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/:locale(en|es)/work/akontrol",
-        destination: "/:locale/work/small-business-apps",
+        source: "/work/akontrol",
+        destination: "/work/small-business-apps",
+        permanent: true,
+      },
+      {
+        source: "/es/work/akontrol",
+        destination: "/es/work/small-business-apps",
+        permanent: true,
+      },
+      {
+        source: "/en/work/akontrol",
+        destination: "/work/small-business-apps",
+        permanent: true,
+      },
+      {
+        source: "/cv/en.pdf",
+        destination: "/cv/Santiago-Acevedo-CV-EN.pdf",
+        permanent: true,
+      },
+      {
+        source: "/cv/es.pdf",
+        destination: "/cv/Santiago-Acevedo-CV-ES.pdf",
         permanent: true,
       },
     ];
