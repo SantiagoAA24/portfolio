@@ -1,8 +1,8 @@
 {
   "Meta": {
-    "title": "Santiago Acevedo",
-    "description": "Fullstack engineer building AI products",
-    "ogRole": "Fullstack engineer building AI products"
+    "title": "Santiago Acevedo — Fullstack & Product Engineer (AI)",
+    "description": "Fullstack engineer with 4+ years building web and AI products end to end. Shipped an LLM assistant with RAG in production; co-author of a quantum ML paper in Physical Review A.",
+    "ogRole": "Fullstack & Product Engineer (AI)"
   },
   "Nav": {
     "ariaLabel": "Primary",

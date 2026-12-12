@@ -19,7 +19,7 @@ export const profile = {
   },
   links: {
     linkedIn: {
-      url: "https://www.linkedin.com/in/andres-santiago-acevedo-mancera",
+      url: "https://www.linkedin.com/in/andres-santiago-acevedo-mancera/",
       handle: "andres-santiago-acevedo-mancera",
     },
     github: {

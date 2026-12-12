@@ -254,6 +254,7 @@
 
 .terminal {
   min-width: 0;
+  min-height: calc(var(--space-22) * 4);
   background: var(--bg);
   border: 1px solid var(--line);
   display: flex;
