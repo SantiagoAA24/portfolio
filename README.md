@@ -30,12 +30,20 @@ Las variables `NEXT_PUBLIC_*` se incrustan en el bundle durante el build: van co
 | `PINECONE_API_KEY` | runtime | Sí (chat) | — | API key de Pinecone. |
 | `PINECONE_INDEX` | runtime | Sí (chat) | — | Nombre del índice de Pinecone. |
 | `CHAT_MAX_INPUT_CHARS` | runtime | No | `500` | Longitud máxima del mensaje del chat. |
-| `CHAT_RATE_LIMIT_PER_HOUR` | runtime | No | `10` | Mensajes por hora e IP. |
-| `CHAT_DAILY_BUDGET_USD` | runtime | No | `1` | Gasto diario máximo del chat en USD. |
+| `CHAT_RATE_LIMIT_PER_HOUR` | runtime | No | `10` | Límite de mensajes del chat RAG por hora e IP (protege la API key). |
+| `CHAT_DAILY_BUDGET_USD` | runtime | No | `1` | Tope diario estimado de coste del chat en USD (protección adicional). |
 
 Los valores de ejemplo están en [`.env.example`](.env.example).
 
-La ingesta del corpus en Pinecone (`npm run ingest`) se ejecuta en local con `.env`; no forma parte de la imagen Docker.
+### Índice de conocimiento (RAG)
+
+`npm run index:knowledge` (alias: `npm run ingest`) borra todos los vectores del índice Pinecone y vuelve a embeber el corpus desde la misma fuente de verdad del sitio:
+
+- CV estructurado: `docs/content/cv/{en,es}.ts` (+ `shared.ts`) vía el documento `profile`
+- Casos: `docs/content/work/<locale>/*.mdx`
+- Notas publicadas (`published: true`): `docs/content/notes/<locale>/*.mdx`
+
+Se ejecuta en local con `.env` (`OPENAI_*`, `PINECONE_*`); no forma parte de la imagen Docker. Los PDF en `public/cv/` son solo descarga; no se indexan.
 
 ## Contenido
 
@@ -44,10 +52,11 @@ La ingesta del corpus en Pinecone (`npm run ingest`) se ejecuta en local con `.e
 | Datos del perfil que no se traducen (nombre, email, enlaces, ubicación, arXiv, stats, stack, fechas de formación, rutas del CV) | [`docs/content/profile.ts`](docs/content/profile.ts) |
 | Textos traducibles de la interfaz y del perfil | `messages/en.json`, `messages/es.json` |
 | Casos de estudio (página del caso y tarjeta de la home, bloque `home` del frontmatter) | `docs/content/work/<locale>/<slug>.mdx` |
-| Notas (solo se muestran las que tienen `draft: false`) | `docs/content/notes/<locale>/<slug>.mdx` |
-| CV descargable, también usado por el RAG | `public/cv/Santiago-Acevedo-CV-EN.pdf`, `public/cv/Santiago-Acevedo-CV-ES.pdf` |
+| Notas (solo se muestran / indexan las que tienen `published: true`) | `docs/content/notes/<locale>/<slug>.mdx` |
+| CV estructurado (fuente de verdad del chat RAG) | `docs/content/cv/{en,es}.ts` |
+| CV descargable (PDF) | `public/cv/` |
 
-Tras cambiar el CV, los casos, las notas o el perfil, vuelve a ejecutar `npm run ingest` para reindexar el chat.
+Tras cambiar el CV, los casos, las notas o el perfil, vuelve a ejecutar `npm run index:knowledge` para reindexar el chat.
 
 ## Docker
 

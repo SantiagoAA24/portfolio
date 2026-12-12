@@ -142,7 +142,7 @@ export async function POST(request: Request) {
 
   const openai = getOpenAI();
   const model = getOpenAiChatModel();
-  const system = buildSystemPrompt(locale);
+  const system = buildSystemPrompt();
   const userContent = context
     ? `Context:\n${context}\n\nQuestion: ${message}`
     : `Context: (none retrieved)\n\nQuestion: ${message}`;

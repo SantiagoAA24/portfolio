@@ -1,4 +1,4 @@
-export type CorpusSource = "work" | "notes" | "cv" | "profile";
+export type CorpusSource = "work" | "notes" | "profile";
 
 export type CorpusLocale = "en" | "es";
 

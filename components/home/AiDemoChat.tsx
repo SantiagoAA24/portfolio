@@ -98,6 +98,7 @@ export function AiDemoChat({ maxInputChars }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [started, setStarted] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const messageIdRef = useRef(0);
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -119,8 +120,10 @@ export function AiDemoChat({ maxInputChars }: Props) {
     setStarted(true);
     setInput("");
 
-    const userId = `u-${Date.now()}`;
-    const assistantId = `a-${Date.now()}`;
+    messageIdRef.current += 1;
+    const userId = `u-${messageIdRef.current}`;
+    messageIdRef.current += 1;
+    const assistantId = `a-${messageIdRef.current}`;
 
     setMessages((prev) => [
       ...prev,
@@ -298,22 +301,19 @@ export function AiDemoChat({ maxInputChars }: Props) {
               </div>
             </div>
             <div className={styles.suggestions}>
-              <button
-                type="button"
-                className={styles.suggestion}
-                onClick={() => onSuggestion(t("suggestion1"))}
-                disabled={busy}
-              >
-                {t("suggestion1")}
-              </button>
-              <button
-                type="button"
-                className={styles.suggestion}
-                onClick={() => onSuggestion(t("suggestion2"))}
-                disabled={busy}
-              >
-                {t("suggestion2")}
-              </button>
+              {(
+                ["suggestion1", "suggestion2", "suggestion3"] as const
+              ).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={styles.suggestion}
+                  onClick={() => onSuggestion(t(key))}
+                  disabled={busy}
+                >
+                  {t(key)}
+                </button>
+              ))}
             </div>
           </>
         ) : (

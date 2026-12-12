@@ -27,7 +27,7 @@ export const profile = {
       handle: "SantiagoAA24",
     },
   },
-  /** Paths under public/. The RAG ingest reads the same files. */
+  /** Downloadable CV paths under public/. RAG indexes docs/content/cv, not these PDFs. */
   cv: {
     en: "/cv/Santiago-Acevedo-CV-EN.pdf",
     es: "/cv/Santiago-Acevedo-CV-ES.pdf",

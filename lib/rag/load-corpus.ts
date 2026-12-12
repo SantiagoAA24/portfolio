@@ -1,7 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { PDFParse } from "pdf-parse";
 import {
   EDUCATION_IDS,
   EMPLOYER_IDS,
@@ -22,7 +21,6 @@ import type { CorpusDocument, CorpusLocale } from "./types";
 
 const LOCALES: CorpusLocale[] = ["en", "es"];
 const CONTENT_ROOT = path.join(process.cwd(), "docs/content");
-const PUBLIC_ROOT = path.join(process.cwd(), "public");
 
 async function listMdxFiles(dir: string): Promise<string[]> {
   try {
@@ -88,41 +86,6 @@ async function loadNoteDocs(): Promise<CorpusDocument[]> {
         title,
         text,
       });
-    }
-  }
-
-  return docs;
-}
-
-async function extractPdfText(filePath: string): Promise<string> {
-  const buffer = await fs.readFile(filePath);
-  const parser = new PDFParse({ data: new Uint8Array(buffer) });
-  try {
-    const result = await parser.getText();
-    return result.text.trim();
-  } finally {
-    await parser.destroy();
-  }
-}
-
-async function loadCvDocs(): Promise<CorpusDocument[]> {
-  const docs: CorpusDocument[] = [];
-
-  for (const locale of LOCALES) {
-    const filePath = path.join(PUBLIC_ROOT, profile.cv[locale]);
-    try {
-      const text = await extractPdfText(filePath);
-      if (!text) continue;
-      docs.push({
-        source: "cv",
-        locale,
-        slug: `cv-${locale}`,
-        title: `CV (${locale.toUpperCase()})`,
-        text,
-      });
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
-      throw error;
     }
   }
 
@@ -245,12 +208,12 @@ async function loadProfileDocs(): Promise<CorpusDocument[]> {
   );
 }
 
+/** Corpus for Pinecone: same site data as the UI (CV TS + work/notes MDX). */
 export async function loadCorpus(): Promise<CorpusDocument[]> {
-  const [work, notes, cvs, profileDocs] = await Promise.all([
+  const [work, notes, profileDocs] = await Promise.all([
     loadWorkDocs(),
     loadNoteDocs(),
-    loadCvDocs(),
     loadProfileDocs(),
   ]);
-  return [...work, ...notes, ...cvs, ...profileDocs];
+  return [...work, ...notes, ...profileDocs];
 }

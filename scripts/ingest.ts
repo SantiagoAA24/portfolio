@@ -9,7 +9,7 @@ async function main() {
   requireEnv("PINECONE_API_KEY");
   requireEnv("PINECONE_INDEX");
 
-  console.log("Loading corpus from docs/content…");
+  console.log("Loading corpus from site data (CV TS + work/notes MDX)…");
   const docs = await loadCorpus();
   console.log(`Loaded ${docs.length} document(s).`);
 
@@ -17,11 +17,11 @@ async function main() {
   console.log(`Split into ${chunks.length} chunk(s).`);
 
   if (chunks.length === 0) {
-    console.error("No chunks to ingest. Aborting.");
+    console.error("No chunks to index. Aborting.");
     process.exit(1);
   }
 
-  console.log("Clearing existing vectors…");
+  console.log("Clearing existing vectors in Pinecone…");
   await deleteAllVectors();
 
   console.log("Generating embeddings…");
@@ -30,7 +30,7 @@ async function main() {
   console.log("Upserting to Pinecone…");
   await upsertChunks(chunks, vectors);
 
-  console.log(`Done. Uploaded ${chunks.length} chunk(s).`);
+  console.log(`Done. Indexed ${chunks.length} chunk(s).`);
 }
 
 main().catch((error) => {
